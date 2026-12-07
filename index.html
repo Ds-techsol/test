@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c2410c">
+<title>Kòmam</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#fff7ed;--card:#fff;--tx:#2a1a0e;--mu:#7c6a5a;--pr:#c2410c;--ac:#f97316;--gold:#b45309;--bd:#fde4cc;--rd:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1008;--card:#2a1a0e;--tx:#fdf0e3;--mu:#c4a98f;--pr:#ea580c;--bd:#4a2f18}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:560px;margin:auto;padding-bottom:80px}
+header{background:linear-gradient(135deg,#c2410c,#f97316);color:#fff;padding:16px 16px 70px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:22px}header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 10px;margin-left:6px}
+.tot{margin:-52px 14px 12px;background:var(--card);border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(194,65,12,.18)}
+.tot small{color:var(--mu);letter-spacing:.06em}.tot b{display:block;font-size:30px;color:var(--ac)}
+.badge{margin:0 14px 12px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#fff7de,#fff);color:#6b4f00;border:1px solid #f0dc9a;font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 14px 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mu{color:var(--mu);font-size:13px}.amt{font-weight:700;color:var(--rd)}.ok{color:var(--ac)}
+input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;margin:5px 0;background:var(--bg);color:var(--tx);font:inherit}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:600;background:var(--ac);color:#fff}
+.btn.s{background:var(--bd);color:var(--tx)}.btn.g{background:#25d366}.btn.p{background:var(--pr);color:#fff}.btn.d{background:var(--rd)}
+.main{margin:0 14px 12px;width:calc(100% - 28px);padding:13px;font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:auto;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;padding:12px 4px;color:var(--mu);font-size:12px}nav button.on{color:var(--ac);font-weight:700}
+nav button span{display:block;font-size:20px}
+.ov{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#c2410c,#f97316);display:flex;align-items:center;justify-content:center;padding:20px}.ov .card{width:100%;max-width:400px;margin:0}.hide{display:none}a.btn{text-decoration:none;display:inline-block}.code{font:700 22px monospace;letter-spacing:.1em;background:var(--bg);border:2px dashed var(--ac);border-radius:10px;padding:10px;text-align:center}
+.price{font-size:30px;font-weight:800;color:var(--gold)}
+</style></head><body>
+<header><h1>Kòmam</h1><div><button onclick="tg('ah')">📞 Aide</button><button onclick="tg('st')">⚙️</button></div></header>
+
+<div class="card hide" id="ah" style="position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:14px;right:14px;max-width:532px;margin:auto;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)"><div class="row"><b>Besoin d’aide ?</b><button class="btn s" onclick="tg('ah')">✕</button></div><p class="mu">Contactez-nous au <b>67 67 04 16</b></p><div class="row"><a class="btn" href="tel:+22667670416">📞 Appeler</a><a class="btn g" href="https://wa.me/22667670416" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>
+<section id="dt">
+<div class="tot"><small>TOTAL À ENCAISSER</small><b id="tot">0 FCFA</b></div>
+<div class="badge" id="bd">🛡️ Version gratuite · Passez Premium pour tout débloquer</div>
+<button class="btn main" onclick="tg('fd')">＋ Nouvelle dette</button>
+<div class="card hide" id="fd"><b>Nouvelle dette</b>
+<input id="dn" placeholder="Nom du client"><input id="dp" type="tel" placeholder="Téléphone (WhatsApp)">
+<input id="dm" type="number" placeholder="Montant (FCFA)"><input id="dq" placeholder="Nom du produit">
+<div class="row" style="margin:6px 0"><button class="btn s" id="rb" onclick="rec()">🎙️ Enregistrement vocal</button><audio id="au" controls class="hide" style="height:34px"></audio></div>
+<div class="row"><button class="btn s" onclick="tg('fd')">Annuler</button><button class="btn" onclick="addD()">Enregistrer</button></div></div>
+<div id="dl"></div></section>
+
+<section id="bt" class="hide">
+<div class="tot"><small>VENTES DU JOUR</small><b id="vt">0 FCFA</b><div class="mu">Bénéfice : <b class="ok" id="bf">0 FCFA</b></div></div>
+<button class="btn main" onclick="tg('fp')">＋ Ajouter un produit</button>
+<div class="card hide" id="fp"><input id="pn" placeholder="Nom du produit"><input id="pa" type="number" placeholder="Prix d’achat (FCFA)"><input id="pp" type="number" placeholder="Prix de vente (FCFA)"><input id="ps" type="number" placeholder="Stock"><div class="row" style="margin:6px 0"><label class="btn s">📷 Ajouter une image<input id="pi" type="file" accept="image/*" hidden onchange="pimg(this)"></label><img id="pv" class="hide" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover"></div>
+<div class="row"><button class="btn s" onclick="tg('fp')">Annuler</button><button class="btn" onclick="addP()">Enregistrer</button></div></div>
+<div id="pl"></div></section>
+
+<section id="pm" class="hide">
+<div class="tot"><small>PREMIUM · 12 MOIS</small><div class="price">5 000 FCFA</div><div class="mu">Dettes illimitées, rappels WhatsApp, boutique complète</div><button class="btn p" style="margin-top:10px;width:100%" onclick="prem()">Passer Premium</button></div>
+<div class="card"><b>🎁 Parrainage</b><p class="mu">Partagez votre code unique : vous gagnez <b>5 %</b> sur chaque abonnement Premium de vos filleuls.</p>
+<div class="code" id="rc">—</div>
+<div class="row" style="margin-top:8px"><button class="btn g" onclick="shareR()">Partager sur WhatsApp</button><button class="btn s" onclick="cp()">Copier</button></div>
+<input id="ri" placeholder="Code de parrain (optionnel)"><button class="btn s" onclick="useR()">Valider le code</button>
+<div class="mu" style="margin-top:8px">Gains cumulés : <b class="ok" id="gn">0 FCFA</b></div></div>
+</section>
+
+<div class="ov" id="lg"><div class="card"><h2 style="margin:0 0 4px">Kòmam</h2><p class="mu" style="margin:0 0 8px">Connectez-vous pour retrouver vos données</p>
+<input id="le" type="email" placeholder="Email" autocomplete="email"><input id="lp" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="current-password"><input id="lr" placeholder="Code de parrain (optionnel)">
+<p class="amt" id="lm" style="font-size:13px"></p><div class="row"><button class="btn s" onclick="authGo('in')">Se connecter</button><button class="btn" onclick="authGo('up')">Créer un compte</button></div></div></div>
+<div class="ov hide" id="lk"><div class="card"><h2 style="margin:0 0 4px">🔒 Code PIN</h2><input id="kp" type="password" inputmode="numeric" maxlength="6" placeholder="Votre PIN"><button class="btn main" style="margin:6px 0;width:100%" onclick="unlock()">Déverrouiller</button>
+<p class="amt" id="km" style="font-size:13px"></p><div class="mu">PIN oublié ? Saisissez votre mot de passe :</div><input id="kw" type="password" placeholder="Mot de passe du compte"><button class="btn s" onclick="resetPin()">Réinitialiser le PIN</button></div></div>
+<div class="card hide" id="st" style="position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:14px;right:14px;max-width:532px;margin:auto;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)"><div class="row"><b>⚙️ Paramètres</b><button class="btn s" onclick="tg('st')">✕</button></div><p class="mu" id="ac"></p>
+<b>Code PIN</b><input id="po" type="password" inputmode="numeric" maxlength="6" placeholder="Ancien PIN (si déjà défini)"><input id="pn2" type="password" inputmode="numeric" maxlength="6" placeholder="Nouveau PIN (4 à 6 chiffres)"><input id="pc" type="password" inputmode="numeric" maxlength="6" placeholder="Confirmer le nouveau PIN">
+<p class="ok" id="sm" style="font-size:13px"></p><div class="row"><button class="btn" onclick="setPin()">Enregistrer le PIN</button><button class="btn d" onclick="logout()">Déconnexion</button></div></div>
+<nav><button class="on" data-t="dt" onclick="go('dt')"><span>📒</span>Dettes</button><button data-t="bt" onclick="go('bt')"><span>🏪</span>Boutique</button><button data-t="pm" onclick="go('pm')"><span>⭐</span>Premium</button></nav>
+
+<script>
+var S={debts:[],prods:[],sales:0,user:null,premium:false,ref:null,gain:0};
+try{var x=localStorage.getItem("komam");if(x)S=JSON.parse(x)}catch(e){}
+var SB_URL="https://rikmvgnyvhjyqouyhsfp.supabase.co",SB_KEY="sb_publishable_8t633Qr9xTOLRPpD2qreNw_T4rrrY2X";
+var sb=window.supabase?supabase.createClient(SB_URL,SB_KEY):null,uid=null,pref=null,tm;
+function save(){try{localStorage.setItem("komam",JSON.stringify(S))}catch(e){}clearTimeout(tm);tm=setTimeout(push,800)}
+function push(){if(!sb||!uid)return;var d=JSON.parse(JSON.stringify(S));d.debts.forEach(function(x){x.a=null});sb.from("komam_data").upsert({user_id:uid,data:d,updated_at:new Date().toISOString()}).then(function(){})}
+function show(i,v){$(i).classList.toggle("hide",!v)}
+function authGo(m){var e=$("le").value.trim(),p=$("lp").value;if(!sb){$("lm").textContent="Supabase non configuré";return}
+ if(!e||p.length<6){$("lm").textContent="Email et mot de passe (6 caractères min.) requis";return}
+ pref=$("lr").value.trim().toUpperCase()||null;
+ (m==="up"?sb.auth.signUp({email:e,password:p}):sb.auth.signInWithPassword({email:e,password:p})).then(function(r){
+  if(r.error){$("lm").textContent=r.error.message;return}
+  if(!r.data.session){$("lm").textContent="Compte créé. Confirmez votre email puis connectez-vous.";return}
+  start(r.data.session.user)})}
+function start(u){uid=u.id;sb.from("komam_data").select("data").eq("user_id",uid).maybeSingle().then(function(r){
+ S=(r.data&&r.data.data&&r.data.data.code)?r.data.data:{debts:[],prods:[],sales:0,profit:0,premium:false,ref:pref,gain:0,code:genCode()};
+ S.user=u.email;draw();save();show("lg",false);show("lk",!!S.pin);
+ sb.from("komam_profiles").select("code").eq("id",uid).maybeSingle().then(function(q){
+  if(q.data){if(q.data.code!==S.code){S.code=q.data.code;draw();save()}return}
+  sb.from("komam_profiles").insert({id:uid,code:S.code,referred_by:S.ref}).then(function(z){if(z.error){S.code=genCode();sb.from("komam_profiles").insert({id:uid,code:S.code,referred_by:S.ref}).then(function(){draw();save()})}})})})}
+function hp(p){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(uid+":"+p)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+function unlock(){hp($("kp").value).then(function(x){if(x===S.pin){$("kp").value="";$("km").textContent="";show("lk",false)}else $("km").textContent="PIN incorrect"})}
+function resetPin(){var w=$("kw").value;if(!w){$("km").textContent="Saisissez votre mot de passe";return}
+ sb.auth.signInWithPassword({email:S.user,password:w}).then(function(r){if(r.error){$("km").textContent="Mot de passe incorrect";return}S.pin=null;save();$("kw").value="";$("km").textContent="";show("lk",false)})}
+function setPin(){var o=$("po").value,n=$("pn2").value,c=$("pc").value;
+ if(!/^\d{4,6}$/.test(n)){$("sm").textContent="Le PIN doit avoir 4 à 6 chiffres";return}
+ if(n!==c){$("sm").textContent="Les PIN ne correspondent pas";return}
+ var f=function(){hp(n).then(function(x){S.pin=x;save();["po","pn2","pc"].forEach(function(i){$(i).value=""});$("sm").textContent="PIN enregistré ✓"})};
+ if(S.pin)hp(o).then(function(x){if(x!==S.pin){$("sm").textContent="Ancien PIN incorrect";return}f()});else f()}
+function logout(){sb.auth.signOut().then(function(){try{localStorage.removeItem("komam")}catch(e){}location.reload()})}
+var $=function(i){return document.getElementById(i)},fm=function(n){return Number(n).toLocaleString("fr-FR")+" FCFA"};
+var audio=null,mr=null,pimgData=null;
+function pimg(el){var f=el.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),k=Math.min(1,320/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);pimgData=c.toDataURL("image/jpeg",.7);$("pv").src=pimgData;$("pv").classList.remove("hide")};im.src=r.result};r.readAsDataURL(f)}
+function go(t){["dt","bt","pm"].forEach(function(s){$(s).classList.toggle("hide",s!==t)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});scrollTo(0,0)}
+function tg(i){$(i).classList.toggle("hide")}
+function genCode(){var c="KOM-",a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";for(var i=0;i<5;i++)c+=a[Math.floor(Math.random()*a.length)];return c}
+if(!S.code){S.code=genCode();save()}
+function rec(){
+ if(mr&&mr.state==="recording"){mr.stop();return}
+ if(!navigator.mediaDevices){alert("Micro non disponible");return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+  var ch=[];mr=new MediaRecorder(st);mr.ondataavailable=function(e){ch.push(e.data)};
+  mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});var b=new Blob(ch,{type:mr.mimeType});audio=URL.createObjectURL(b);$("au").src=audio;$("au").classList.remove("hide");$("rb").textContent="🎙️ Réenregistrer"};
+  mr.start();$("rb").textContent="⏹️ Arrêter"}).catch(function(){alert("Autorisez le micro pour enregistrer")})}
+function addD(){
+ var n=$("dn").value.trim(),m=+$("dm").value;if(!n||!m){alert("Nom et montant requis");return}
+ if(!S.premium&&S.debts.length>=10){alert("Limite gratuite atteinte. Passez Premium.");go("pm");return}
+ S.debts.push({n:n,p:$("dp").value.trim(),m:m,q:$("dq").value.trim(),a:audio,paid:false,d:Date.now()});
+ ["dn","dp","dm","dq"].forEach(function(i){$(i).value=""});audio=null;$("au").classList.add("hide");$("rb").textContent="🎙️ Enregistrement vocal";
+ tg("fd");save();draw()}
+function remind(i){
+ var d=S.debts[i];if(!d.p){alert("Ajoutez un numéro de téléphone");return}
+ var t="Bonjour "+d.n+", petit rappel : vous avez une dette de "+fm(d.m)+(d.q?" pour "+d.q:"")+". Merci !";
+ open("https://wa.me/"+d.p.replace(/\D/g,"")+"?text="+encodeURIComponent(t),"_blank")}
+function pay(i){S.debts[i].paid=true;save();draw()}
+function del(i){S.debts.splice(i,1);save();draw()}
+function draw(){
+ var t=0,h="";S.debts.forEach(function(d,i){if(!d.paid)t+=d.m;
+  h+='<div class="card"><div class="row"><div><b>'+esc(d.n)+'</b><div class="mu">'+esc(d.q||"")+'</div></div><div class="amt'+(d.paid?" ok":"")+'">'+(d.paid?"Payée ✓":fm(d.m))+'</div></div>'+
+  (d.a?'<audio controls src="'+d.a+'" style="width:100%;height:34px;margin-top:6px"></audio>':"")+
+  '<div class="row" style="margin-top:8px"><button class="btn g" onclick="remind('+i+')">💬 Relancer</button>'+(d.paid?"":'<button class="btn s" onclick="pay('+i+')">Marquer payée</button>')+'<button class="btn d" onclick="del('+i+')">🗑</button></div></div>'});
+ $("dl").innerHTML=h||'<p class="mu" style="text-align:center">Aucune dette enregistrée</p>';$("tot").textContent=fm(t);
+ var p="";S.prods.forEach(function(q,i){p+='<div class="card row">'+(q.i?'<img src="'+q.i+'" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover">':"")+'<div style="flex:1"><b>'+esc(q.n)+'</b><div class="mu">'+"Achat "+fm(q.a||0)+" · Vente "+fm(q.p)+" · Marge "+fm(q.p-(q.a||0))+" · Stock : "+q.s+'</div></div><button class="btn" onclick="sell('+i+')">Vendre</button></div>'});
+ $("pl").innerHTML=p||'<p class="mu" style="text-align:center">Aucun produit</p>';$("vt").textContent=fm(S.sales);$("bf").textContent=fm(S.profit||0);
+ $("rc").textContent=S.code;$("gn").textContent=fm(S.gain);$("bd").textContent=S.premium?"⭐ Premium actif · 12 mois":"🛡️ Version gratuite · Passez Premium pour tout débloquer";
+ $("ac").textContent=S.user?"Connecté : "+S.user:""}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function addP(){var n=$("pn").value.trim(),p=+$("pp").value,a=+$("pa").value,s=+$("ps").value;if(!n||!p){alert("Nom et prix de vente requis");return}
+ S.prods.push({n:n,a:a||0,p:p,s:s||0,i:pimgData});pimgData=null;$("pv").classList.add("hide");["pn","pa","pp","ps"].forEach(function(i){$(i).value=""});tg("fp");save();draw()}
+function sell(i){var q=S.prods[i];if(q.s<1){alert("Stock épuisé");return}q.s--;S.sales+=q.p;S.profit=(S.profit||0)+q.p-(q.a||0);save();draw()}
+function prem(){alert("Paiement 5 000 FCFA (Orange Money / Moov Money) à brancher sur votre passerelle. Activation de démonstration.");
+ S.premium=true;if(S.ref)S.gain+=250;save();draw()}
+function shareR(){var t="Rejoins Kòmam pour gérer tes dettes et ta boutique ! Mon code de parrainage : "+S.code;open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+function cp(){try{navigator.clipboard.writeText(S.code);alert("Code copié")}catch(e){}}
+function useR(){var c=$("ri").value.trim().toUpperCase();if(!c||c===S.code){alert("Code invalide");return}
+ sb.from("komam_profiles").select("id").eq("code",c).maybeSingle().then(function(r){if(!r.data){alert("Code introuvable");return}S.ref=c;save();sb.from("komam_profiles").update({referred_by:c}).eq("id",uid).then(function(){alert("Code "+c+" enregistré")})})}
+draw();
+if(sb){sb.auth.getSession().then(function(r){if(r.data.session)start(r.data.session.user)})}else{$("lm").textContent="Configurez SB_URL et SB_KEY dans le fichier"}
+</script></body></html>
