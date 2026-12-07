@@ -22,13 +22,18 @@ create policy clients_own on public.clients
   for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
--- 4) Opérations : accès limité aux opérations de ses propres clients
---    (lecture, ajout, MODIFICATION et SUPPRESSION : nécessaires aux nouveaux boutons ✎)
+-- 4) Opérations : on peut LIRE et AJOUTER, mais plus modifier ni supprimer (les infos enregistrées sont figées).
+--    Supprimer un client efface toujours son historique (suppression en cascade).
 drop policy if exists operations_own on public.operations;
-create policy operations_own on public.operations
-  for all to authenticated
-  using (exists (select 1 from public.clients c where c.id = operations.client_id and c.user_id = auth.uid()))
+drop policy if exists operations_select_own on public.operations;
+drop policy if exists operations_insert_own on public.operations;
+create policy operations_select_own on public.operations
+  for select to authenticated
+  using (exists (select 1 from public.clients c where c.id = operations.client_id and c.user_id = auth.uid()));
+create policy operations_insert_own on public.operations
+  for insert to authenticated
   with check (exists (select 1 from public.clients c where c.id = operations.client_id and c.user_id = auth.uid()));
+revoke update, delete on public.operations from anon, authenticated;
 
 -- 5) Garde-fous sur les données
 alter table public.operations drop constraint if exists operations_type_ok;
