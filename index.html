@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KOMAM</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#EA5B0C"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --o50:#FFF5EC;--o100:#FFE6D1;--o200:#FFCBA3;--o400:#FF8F3D;--o500:#FF7A1A;--o600:#EA5B0C;--o700:#C2470A;--o900:#4A1D06;
+  --bg:#FFF8F1;--card:#FFFFFF;--card2:#FFEEDF;--tx:#2B1608;--mu:#7D6050;--bd:#F0DCCB;--sheet:#FFFFFF;
+  --red:#C42B1C;--rbg:#FDE2DC;--ok:#0F7A4D;--okbg:#D9F2E5;--hero:#EA5B0C;--wa:#25D366;
+  --sh:0 1px 2px rgba(74,29,6,.06),0 8px 22px rgba(74,29,6,.08);
+  --hair:1px;color-scheme:light dark}
+@media(min-resolution:2dppx){:root{--hair:.5px}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140D08;--card:#21160F;--card2:#2D1D13;--tx:#FCEFE3;--mu:#BFA08C;--bd:#3B281A;--sheet:#1C120B;--red:#FF8E7C;--rbg:#4B2218;--ok:#6FD3A1;--okbg:#17392A;--hero:#C2470A;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#140D08;--card:#21160F;--card2:#2D1D13;--tx:#FCEFE3;--mu:#BFA08C;--bd:#3B281A;--sheet:#1C120B;--red:#FF8E7C;--rbg:#4B2218;--ok:#6FD3A1;--okbg:#17392A;--hero:#C2470A;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px);overscroll-behavior-y:contain;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;max-width:560px;margin-inline:auto;min-height:100vh;overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+:focus-visible{outline:3px solid var(--o500);outline-offset:2px}
+
+/* En-tête */
+header{background:var(--hero);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 54px;border-radius:0 0 32px 32px}
+.top{display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;background:transparent;overflow:hidden;color:var(--o600);display:grid;place-items:center;font-weight:800;font-size:22px;letter-spacing:-.04em;flex:none}
+.top h1{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{width:42px;height:42px;border-radius:14px;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+.ib:active{background:rgba(255,255,255,.3)}
+.ib[hidden]{display:none}
+.lbl{margin-top:22px;font-size:15px;font-weight:500;opacity:.92}
+.total{font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin-top:2px}
+.plan{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:-30px 14px 0;position:relative;background:var(--card);border:var(--hair) solid var(--bd);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);text-align:left;color:var(--tx)}
+.plan .pi{width:34px;height:34px;border-radius:11px;background:var(--o100);color:var(--o700);display:grid;place-items:center;flex:none}
+.plan .pt{flex:1;min-width:0;font-weight:600;font-size:14.5px}
+.plan .pt small{display:block;font-weight:400;color:var(--mu);font-size:13px}
+.plan .more{color:var(--o600);font-weight:700;font-size:14px}
+main{padding:14px 14px calc(168px + env(safe-area-inset-bottom,0px))}
+
+/* Listes et cartes */
+.card{display:flex;align-items:center;gap:13px;background:var(--card);border-radius:20px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--sh);width:100%;border:0;text-align:left}
+.av{width:48px;height:48px;border-radius:16px;background:var(--o100);color:var(--o700);display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.card.paid .av{background:var(--okbg);color:var(--ok)}
+.info{flex:1;min-width:0}
+.nm{font-weight:700;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{color:var(--mu);font-size:14px}
+.amt{font-weight:800;font-size:18px;color:var(--red);letter-spacing:-.01em;white-space:nowrap}
+.card.paid .amt,.amt.g{color:var(--ok)}
+.amt.s{font-size:15px;text-align:right}
+.amt.low{color:var(--red)}
+.pimg{width:48px;height:48px;border-radius:15px;background:var(--o100);color:var(--o700);display:grid;place-items:center;overflow:hidden;flex:none}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.empty{text-align:center;color:var(--mu);padding:38px 20px}
+.empty b{display:block;color:var(--tx);font-size:17px;margin-bottom:4px}
+.h3{font-size:17px;font-weight:700;margin:22px 2px 8px;letter-spacing:-.01em}
+.op{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 4px;border-bottom:var(--hair) solid var(--bd)}
+.op b{font-size:17px;letter-spacing:-.01em}
+.op .p{color:var(--ok)}.op .d{color:var(--red)}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--rbg);color:var(--red);margin-left:6px;vertical-align:1px}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.alert{background:var(--rbg);color:var(--red);border-radius:16px;padding:12px 14px;font-size:14.5px;font-weight:600;margin:6px 0}
+.note{background:var(--o50);border:var(--hair) solid var(--o200);color:var(--o900);border-radius:16px;padding:12px 14px;font-size:14.5px;margin:6px 0}
+:root[data-theme="dark"] .note{background:#2D1D13;border-color:#5A3720;color:#FCE3CC}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .note{background:#2D1D13;border-color:#5A3720;color:#FCE3CC}}
+.srch{display:block;width:calc(100% - 28px);margin:14px 14px 0;padding:13px 16px;border-radius:16px;border:var(--hair) solid var(--bd);background:var(--card);color:var(--tx)}
+.srch[hidden]{display:none}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:16px;padding:4px;margin:2px 0 12px}
+.seg button{flex:1;border:0;background:none;border-radius:12px;padding:9px 4px;font-weight:600;font-size:14px;color:var(--mu)}
+.seg button.on{background:var(--card);color:var(--o600);box-shadow:0 1px 4px rgba(74,29,6,.14)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.tile{background:var(--card);border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.tile .k{font-size:13.5px;color:var(--mu)}
+.tile .v{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px;word-break:break-word}
+.tile .v.g{color:var(--ok)}.tile .v.r{color:var(--red)}
+.tile.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tile.wide .v{font-size:19px;margin:0}
+.code{background:var(--card);border-radius:24px;padding:20px;text-align:center;box-shadow:var(--sh);border:var(--hair) dashed var(--o400)}
+.code .big{font-size:34px;font-weight:800;letter-spacing:.08em;color:var(--o600);margin:6px 0 2px}
+
+/* Boutons */
+.row{display:flex;gap:10px;margin:14px 0}
+.row>*{flex:1}
+.btn{border:0;border-radius:16px;padding:14px;font-weight:700;font-size:15.5px;background:var(--o600);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;min-height:50px}
+.btn:active{filter:brightness(.92)}
+.btn[disabled]{opacity:.5}
+.btn.sec{background:var(--o100);color:var(--o700)}
+.btn.gh{background:none;color:var(--tx);border:var(--hair) solid var(--bd)}
+.btn.x{background:none;color:var(--red);border:var(--hair) solid var(--bd)}
+.btn.wa{background:var(--wa);color:#07290F}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--o600);color:#fff;border:0;border-radius:20px;padding:15px 20px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 26px rgba(194,71,10,.42);z-index:3}
+.fab:active{filter:brightness(.92)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:var(--card);border-top:var(--hair) solid var(--bd);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:4}
+.nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:14px;color:var(--mu);font-size:12.5px;font-weight:600}
+.nav button.on{color:var(--o600)}
+.nav button.on .ni{background:var(--o100)}
+.ni{width:52px;height:30px;border-radius:15px;display:grid;place-items:center}
+
+/* Fenêtres */
+.ov{position:fixed;inset:0;background:rgba(30,12,2,.55);display:none;align-items:flex-end;justify-content:center;z-index:6}
+.ov.on{display:flex}
+.sheet{background:var(--sheet);width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.sheet:before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--bd);margin:0 auto 14px}
+.sheet h2{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.sheet label{display:block;font-size:14px;font-weight:600;color:var(--mu);margin:12px 0 5px}
+.sheet input,.sheet select,.srch,.lock input{width:100%;padding:13px 14px;border-radius:14px;border:var(--hair) solid var(--bd);background:var(--bg);color:var(--tx);min-height:50px}
+.sheet input:focus-visible,.sheet select:focus-visible,.srch:focus-visible{outline:3px solid var(--o500);outline-offset:1px}
+.err{color:var(--red);font-size:14px;font-weight:600;min-height:20px;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1;min-width:92px;border:var(--hair) solid var(--bd);background:var(--bg);border-radius:14px;padding:12px 8px;font-weight:700;font-size:14.5px;text-align:center}
+.chip.on{background:var(--o600);border-color:var(--o600);color:#fff}
+.stepper{display:flex;gap:8px}
+.stepper input{text-align:center;font-weight:700;font-size:18px}
+.stepper button{width:54px;flex:none;border:0;border-radius:14px;background:var(--o100);color:var(--o700);font-size:24px;font-weight:700}
+.pick{display:flex;gap:12px;align-items:center}
+.pick select{font-weight:600}
+.mic{width:100%;background:var(--o100);color:var(--o700);border:0;border-radius:16px;padding:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.mic.rec{background:var(--red);color:#fff;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.mic.rec{animation:none}}
+.vh{font-size:14px;color:var(--mu);margin:8px 2px 0}
+.calc{background:var(--o50);border-radius:14px;padding:11px 14px;margin-top:12px;font-weight:600;font-size:15px}
+:root[data-theme="dark"] .calc{background:#2D1D13}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .calc{background:#2D1D13}}
+.calc small{display:block;font-weight:400;color:var(--mu)}
+.price{background:linear-gradient(0deg,var(--o50),var(--o50));border:var(--hair) solid var(--o200);border-radius:20px;padding:16px;text-align:center;margin:8px 0 4px}
+:root[data-theme="dark"] .price{background:#2D1D13;border-color:#5A3720}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{background:#2D1D13;border-color:#5A3720}}
+.price b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--o600)}
+.tot{background:var(--okbg);color:var(--ok);border-radius:16px;padding:12px 14px;font-weight:700;margin-top:10px}
+.tot b{font-size:21px}
+.bul{margin:6px 0 0;padding:0;list-style:none}
+.bul li{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:15px}
+.bul svg{color:var(--ok);margin-top:1px;width:20px;height:20px}
+.imgpick{display:flex;align-items:center;gap:12px}
+.imgpick .pimg{width:68px;height:68px;border-radius:18px}
+.imgpick .btns{display:flex;gap:8px;flex-wrap:wrap}
+.imgpick .btns .btn{min-height:42px;padding:9px 14px;font-size:14.5px}
+
+/* Verrouillage */
+.lock{position:fixed;inset:0;background:var(--hero);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;padding:20px;overflow:auto}
+.lock[hidden]{display:none}
+.logo img{width:100%;height:100%;display:block;border-radius:inherit}.lock .logo{width:72px;height:72px;border-radius:24px;font-size:42px}
+.lock h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.lock input{border:0;text-align:center;width:min(320px,100%);background:#fff;color:#2B1608}
+.lock .err{color:#FFE3DB}
+.lock .btn{width:min(320px,100%);background:#fff;color:var(--o700)}
+#priv{position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--tx);overflow:auto;padding:max(20px,env(safe-area-inset-top)) 20px 28px;text-align:left}#priv[hidden]{display:none}#priv h2{margin:0 0 10px;font-size:22px}#priv h3{margin:16px 0 4px;font-size:16px;color:var(--o700)}#priv p{margin:0 0 6px;line-height:1.5;font-size:15px}.lock .lk{background:none;border:0;color:#fff;text-decoration:underline;font:inherit}
+.hint{font-size:13px;opacity:.9;margin:0;max-width:320px;text-align:center}
+/* Marché */
+.mkbar{display:grid;gap:8px;margin:4px 0 12px}
+.mkbar .r2{display:flex;gap:8px}
+.mkbar input,.mkbar select{width:100%;padding:12px 14px;border-radius:14px;border:var(--hair) solid var(--bd);background:var(--card);color:var(--tx);min-height:48px}
+.mkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:90px}
+.mk{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.mk .ph{aspect-ratio:1;background:var(--o100);color:var(--o700);display:grid;place-items:center}
+.mk .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mk .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.mk .t{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.mk .pr{font-weight:800;color:var(--o600)}
+.mktop{display:flex;gap:8px;margin:4px 0 10px}.mktop .btn{padding:11px 6px;font-size:14px;flex:1;min-width:0;white-space:nowrap}
+.chat{display:flex;flex-direction:column;gap:6px;max-height:48vh;overflow:auto;padding:8px 2px}
+.cb{max-width:82%;padding:8px 12px;border-radius:16px;overflow-wrap:anywhere;font-size:15px}
+.cb time{display:block;font-size:11px;opacity:.7;margin-top:2px}
+.cb.me{align-self:flex-end;background:var(--o600);color:#fff}
+.cb.th{align-self:flex-start;background:var(--card);border:var(--hair) solid var(--bd)}
+.mk .acts{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:6px}
+.mk .btn{margin:0;padding:10px;font-size:14px;border-radius:12px;text-decoration:none;text-align:center}
+.mkgrid.list{grid-template-columns:1fr;gap:8px}
+.mkgrid.list .mk{flex-direction:row;border-radius:16px}
+.mkgrid.list .mk .ph{width:84px;aspect-ratio:1;flex:none}
+.mkgrid.list .mk .tx{padding:8px 10px;gap:2px}
+.mkgrid.list .mk .acts{flex-direction:row;flex-wrap:wrap;gap:6px}
+.mkgrid.list .mk .acts .btn{padding:7px 12px;font-size:13px}
+#nm .ni{position:relative}
+.bd{position:absolute;top:-4px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#E5484D;color:#fff;font:700 10px/16px system-ui,sans-serif;text-align:center;font-style:normal}
+.bd[hidden]{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18.5 14.8c1.6.8 2.5 2.4 2.5 5.2"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5C4 10.9 5.1 12 6.5 12S9 10.9 9 9.5c0 1.4 1.1 2.5 3 2.5s3-1.1 3-2.5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5H8.5a2.25 2.25 0 1 1 0-4.5C10.5 4 12 6 12 8.5zM12 8.5h3.5a2.25 2.25 0 1 0 0-4.5C13.5 4 12 6 12 8.5z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/><path d="M9.2 8.8c0 3 2.9 6 6 6l.9-1.5-2-1-1 .7a4 4 0 0 1-2-2l.7-1-1-2z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol>
+</defs></svg>
+
+<header>
+  <div class="top">
+    <button class="ib" id="back" hidden aria-label="Retour"><svg class="i"><use href="#i-back"/></svg></button>
+    <div class="brand"><span class="logo" id="logo"><img src="logo.png" alt="" width="64" height="64" decoding="async"></span><h1 id="title">KOMAM</h1></div>
+    <button class="ib" id="help" aria-label="Aide"><svg class="i"><use href="#i-phone"/></svg></button>
+    <button class="ib" id="set" aria-label="Paramètres"><svg class="i"><use href="#i-sliders"/></svg></button>
+    <button class="ib" id="out" aria-label="Se déconnecter"><svg class="i"><use href="#i-out"/></svg></button>
+  </div>
+  <div class="lbl" id="lbl">Reste à encaisser</div>
+  <div class="total" id="total">0 FCFA</div>
+</header>
+<button class="plan" id="planbtn"><span class="pi"><svg class="i"><use href="#i-shield"/></svg></span><span class="pt"><span id="plan">Gratuit</span><small id="plan2"></small></span><span class="more">Premium</span></button>
+<input class="srch" id="q" type="search" placeholder="Rechercher un client" aria-label="Rechercher un client" autocomplete="off" hidden>
+<datalist id="names"></datalist>
+<main id="main"></main>
+<button class="fab" id="fab"><svg class="i"><use href="#i-plus"/></svg><span id="fabt">Nouvelle dette</span></button>
+<nav class="nav" aria-label="Sections">
+  <button id="nd" class="on"><span class="ni"><svg class="i"><use href="#i-users"/></svg></span>Dettes</button>
+  <button id="nm"><span class="ni"><svg class="i"><use href="#i-globe"/></svg><i class="bd" id="nmb" hidden></i></span>Marché</button>
+  <button id="ns"><span class="ni"><svg class="i"><use href="#i-store"/></svg></span>Boutique</button>
+  <button id="nr"><span class="ni"><svg class="i"><use href="#i-gift"/></svg></span>Parrainage</button>
+</nav>
+
+<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <h2 id="sh">Nouvelle dette</h2>
+  <div id="vbox" hidden><button class="mic" id="mic" type="button"><svg class="i"><use href="#i-mic"/></svg><span id="mict">Dicter la dette</span></button><div class="vh" id="vh"></div></div>
+  <label for="fn">Nom du client</label><input id="fn" list="names" autocomplete="off">
+  <label for="fa">Montant (FCFA)</label><input id="fa" type="number" inputmode="numeric" min="1">
+  <div id="prw"><label for="fo">Nom du produit</label><input id="fo" autocomplete="off" maxlength="80" placeholder="Ex. riz, savon, sucre"></div>
+  <div id="pm" hidden><label for="fm">Moyen de paiement</label><select id="fm"><option>Espèces</option><option>Orange Money</option><option>Moov Money</option><option>Wave</option></select></div>
+  <div id="arw"><label>Message vocal (facultatif)</label><div class="row" style="margin:6px 0"><button class="btn sec" id="arec" type="button"><svg class="i"><use href="#i-mic"/></svg><span id="arect">Enregistrer un vocal</span></button></div><audio id="aprev" controls hidden style="width:100%"></audio><div class="vh" id="ah"></div></div>
+  <div class="err" id="err"></div>
+  <div class="row"><button class="btn gh" id="cancel">Annuler</button><button class="btn" id="save">Enregistrer</button></div>
+</div></div>
+
+<div class="ov" id="ov2"><div class="sheet" id="sh2" role="dialog" aria-modal="true"></div></div>
+<div class="lock" id="lock" hidden><span class="logo"><img src="logo.png" alt="" width="64" height="64" decoding="async"></span><h1 id="lt"></h1><p id="lsub" style="margin:0;opacity:.9"></p><input id="li" autocomplete="username" placeholder="Email ou numéro de téléphone" aria-label="Email ou numéro de téléphone"><input id="lp" type="password" maxlength="32" autocomplete="current-password" placeholder="Code secret (6 caractères min.)" aria-label="Code secret"><input id="lp2" type="password" maxlength="32" autocomplete="new-password" placeholder="Confirmer le code secret" aria-label="Confirmer le code secret" hidden><p class="hint" id="lh" hidden>Il protège vos données sur ce téléphone. Chiffres ou lettres : plus il est long, plus il est sûr (8 caractères ou plus conseillé).</p><div class="err" id="le"></div><button class="btn" id="lgo">Se connecter</button><button class="lk" id="ltg">Créer un compte</button><button class="lk" id="lpriv" type="button" style="font-size:14px;opacity:.9">Confidentialité</button>
+<div id="priv" hidden><h2>Confidentialité</h2><p>KOMAM respecte vos données. Voici ce que fait l’application.</p>
+<h3>Données enregistrées</h3><p>Votre numéro ou email (identifiant du compte), vos clients, dettes, paiements, produits, ventes, dépenses et les messages vocaux que vous enregistrez.</p>
+<h3>Où elles sont stockées</h3><p>Sur votre téléphone, chiffrées avec votre code secret, et en copie sur nos serveurs (Supabase) pour retrouver vos données sur un autre appareil. Vos données ne sont visibles que depuis votre compte.</p>
+<h3>Code secret</h3><p>Il sert de mot de passe et protège vos données. Nous ne pouvons ni le lire ni le retrouver : gardez-le précieusement. En cas d’oubli, contactez l’aide.</p>
+<h3>Micro</h3><p>Il n’est utilisé que lorsque vous appuyez sur « Enregistrer un vocal » ou « Dicter ». La dictée peut passer par le service de reconnaissance vocale de votre navigateur, et demande internet.</p>
+<h3>Partage</h3><p>Nous ne vendons pas vos données et n’affichons pas de publicité. Le parrainage enregistre seulement le lien entre le compte du parrain et celui du filleul.</p>
+<h3>Vos choix</h3><p>« Paramètres &gt; Tout effacer » supprime vos clients et dettes. Pour supprimer votre compte, contactez-nous.</p>
+<h3>Contact</h3><p>Aide : +226 67 67 04 16 (appel ou WhatsApp).</p>
+<button class="btn" id="pclose" type="button" style="background:var(--o600);color:#fff;margin-top:14px">Fermer</button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const sb=supabase.createClient('https://rikmvgnyvhjyqouyhsfp.supabase.co','sb_publishable_8t633Qr9xTOLRPpD2qreNw_T4rrrY2X');
+let data=[], cur=null, mode='debt';
+const FREE=15, PRICE=5000, COMM=250, TRIAL_DAYS=15, WA_NUM='22667670416', HELP_PHONE='+226 67 67 04 16';
+let view='debts', shopTab='home', period='day';
+let premium=false,prof={},queue=[],me=null,syncing=false,vaultKey=null,saveChain=Promise.resolve(),unlockUser=null;
+let shop={produits:[],ventes:[],depenses:[]},refd={code:'',rows:[]},shopErr=false,refErr=false;
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('fr-FR').replace(/[  ]/g,' ')+' FCFA';
+const K=s=>s+':'+(me?me.id:'');
+const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(K(k)));return v==null?d:v}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(K(k),JSON.stringify(v))}catch(e){}};
+const ic=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
+const VAULT_ITERATIONS=310000;
+const b64=b=>{const a=new Uint8Array(b);let v='';for(let i=0;i<a.length;i++)v+=String.fromCharCode(a[i]);return btoa(v)};
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveVaultKey(pin,salt){
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:VAULT_ITERATIONS,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function encryptVault(pin,payload){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await deriveVaultKey(pin,salt),plain=new TextEncoder().encode(JSON.stringify(payload));
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);
+  const record={v:1,iterations:VAULT_ITERATIONS,salt:b64(salt),iv:b64(iv),cipher:b64(cipher)};
+  // Vérifier le coffre avant de supprimer les anciennes données.
+  await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher);
+  localStorage.setItem('vault:'+me.id,JSON.stringify(record));
+  vaultKey=key;
+}
+async function decryptVault(pin,record){
+  if(!record||record.v!==1)throw new Error('Coffre local non reconnu.');
+  const salt=un64(record.salt),iv=un64(record.iv),key=await deriveVaultKey(pin,salt);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,un64(record.cipher));
+  vaultKey=key;return JSON.parse(new TextDecoder().decode(plain));
+}
+const saveAll=()=>{
+  if(!me||!vaultKey)return Promise.reject(new Error('Coffre verrouillé.'));
+  const snapshot=JSON.stringify({data,queue,premium,prof,shop,refd});
+  saveChain=saveChain.catch(()=>{}).then(async()=>{
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},vaultKey,new TextEncoder().encode(snapshot));
+    const old=JSON.parse(localStorage.getItem('vault:'+me.id)||'{}');
+    const record={v:1,iterations:VAULT_ITERATIONS,salt:old.salt,iv:b64(iv),cipher:b64(cipher)};
+    localStorage.setItem('vault:'+me.id,JSON.stringify(record));
+  });
+  return saveChain;
+};
+
+// ===== Abonnement : Premium 12 mois, essai boutique =====
+const computePremium=()=>!!(prof.premium&&(!prof.premium_until||Date.parse(prof.premium_until)>Date.now()));
+function applyProfile(d){prof=d||{};premium=computePremium()}
+const dateFr=d=>new Date(d).toLocaleDateString('fr-FR');
+function boutiqueState(){
+  if(premium)return {s:'ok'};
+  if(!prof.boutique_essai_debut)return {s:'new'};
+  const end=Date.parse(prof.boutique_essai_debut)+TRIAL_DAYS*864e5;
+  if(Date.now()<end)return {s:'trial',days:Math.max(1,Math.ceil((end-Date.now())/864e5))};
+  return {s:'expired'};
+}
+const boutiqueOk=()=>{const s=boutiqueState().s;return s==='ok'||s==='trial'};
+let syncErr=false,qry='';
+function planTxt(){
+  const net=(navigator.onLine?'':' · hors ligne')+(queue.length?(syncErr&&navigator.onLine?' · ⚠ '+queue.length+' non envoyée(s)':' · '+queue.length+' en attente'):'');
+  if(premium)return (prof.premium_until?'Premium jusqu’au '+dateFr(prof.premium_until):'Premium à vie')+net;
+  return (prof.premium&&prof.premium_until?'Premium expiré · ':'Gratuit · ')+data.length+'/'+FREE+' clients'+net;
+}
+async function load(){
+  let c,o,p;
+  try{
+    const qc=async()=>{let r=await sb.from('clients').select('id,name,whatsapp').order('created_at');if(r.error)r=await sb.from('clients').select('id,name').order('created_at');return r};
+    const qp=async()=>{let r=await sb.from('profiles').select('premium,premium_until,boutique_essai_debut,code_parrain,est_admin').maybeSingle();if(r.error)r=await sb.from('profiles').select('premium').maybeSingle();return r};
+    const qo=async()=>{let r=await sb.from('operations').select('id,client_id,type,amount,note,method,created_at,audio').order('created_at');if(r.error)r=await sb.from('operations').select('id,client_id,type,amount,note,method,created_at').order('created_at');return r};
+    [c,o,p]=await Promise.all([qc(),qo(),qp()]);
+  }catch(e){}
+  if(!c||!o||c.error||o.error){render();return}
+  if(p&&!p.error)applyProfile(p.data);
+  data=c.data.map(x=>({id:x.id,name:x.name,tel:x.whatsapp||'',ops:o.data.filter(y=>y.client_id===x.id).map(y=>({id:y.id,t:y.type,a:y.amount,n:y.note||'',m:y.method||'',au:y.audio||'',d:Date.parse(y.created_at)}))}));
+  await saveAll();render();
+}
+async function sync(){
+  if(syncing||!queue.length||!navigator.onLine)return;
+  syncing=true;let note='';
+  try{
+    while(queue.length){
+      const q=queue[0];
+      if(q.k==='c'){
+        const r=await sb.from('clients').insert({name:q.name,created_at:new Date(q.d).toISOString()}).select('id').single();
+        if(r.error){
+          if(/LIMIT_15/.test(r.error.message||'')){note='Limite de '+FREE+' clients atteinte : les clients ajoutés hors ligne en trop n’ont pas été enregistrés. Passez en Premium.';queue=queue.filter(x=>x.id!==q.id&&x.cid!==q.id);await saveAll();continue}
+          throw r.error;
+        }
+        queue.forEach(x=>{if(x.cid===q.id)x.cid=r.data.id});
+        const cl=data.find(x=>x.id===q.id);if(cl)cl.id=r.data.id;
+        if(cur===q.id)cur=r.data.id;
+      }else{
+        const row={client_id:q.cid,type:q.t,amount:q.a,note:q.n||null,method:q.m||null,created_at:new Date(q.d).toISOString()};
+        let r=await sb.from('operations').insert(q.au?{...row,audio:q.au}:row).select('id').single();
+        if(r.error&&q.au&&/audio/i.test(r.error.message||''))r=await sb.from('operations').insert(row).select('id').single();
+        if(r.error)throw r.error;
+        if(q.oid){const cl=data.find(x=>x.id===q.cid),op=cl&&cl.ops.find(x=>x.id===q.oid);if(op)op.id=r.data.id}
+      }
+      queue.shift();await saveAll();
+    }
+    syncErr=false;
+  }catch(e){syncErr=true}
+  syncing=false;
+  if(note)alert(note);
+}
+async function refresh(){await sync();if(queue.length)render();else{await load();await loadShop()}}
+// Nouvel essai automatique toutes les 30 s tant que des données attendent d'être envoyées.
+setInterval(()=>{if(me&&vaultKey&&queue.length&&navigator.onLine&&!syncing)refresh()},30000);
+const bal=p=>p.ops.reduce((s,o)=>s+(o.t==='debt'?o.a:-o.a),0);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const init=n=>esc((String(n).trim()[0]||'?').toUpperCase());
+const sum=(l,f)=>l.reduce((s,x)=>s+f(x),0);
+
+// ===== Navigation et affichage =====
+let fabFn=null;
+function setFab(label,fn){fabFn=fn;$('fab').style.display=fn?'':'none';$('fabt').textContent=label}
+$('fab').onclick=()=>{if(fabFn)fabFn()};
+function fillNames(){$('names').innerHTML=data.map(x=>'<option value="'+esc(x.name)+'">').join('')}
+function render(){
+  const p=data.find(x=>x.id===cur);
+  if(cur&&!p){cur=null;hback()}
+  const m=$('main');
+  $('nd').classList.toggle('on',view==='debts');$('ns').classList.toggle('on',view==='shop');$('nr').classList.toggle('on',view==='ref');$('nm').classList.toggle('on',view==='market');
+  $('plan').textContent=planTxt();
+  $('plan2').textContent=premium?'Merci pour votre confiance':'Passez en Premium : '+fmt(PRICE)+' pour 12 mois';
+  $('back').hidden=!(view==='debts'&&cur);
+  $('logo').hidden=view==='debts'&&!!cur;
+  fillNames();
+  if(view==='market'){renderMarket(m);return}
+  if(view==='shop'){renderShop(m);return}
+  if(view==='ref'){renderRef(m);return}
+  if(!cur){
+    $('title').textContent=prefs.name;
+    $('lbl').textContent='Reste à encaisser';
+    $('total').textContent=fmt(data.reduce((s,x)=>s+Math.max(0,bal(x)),0));
+    setFab('Nouvelle dette',()=>openSheet('debt',''));
+    $('q').hidden=data.length<4;
+    const needle=qry.trim().toLowerCase();
+    const list=[...data].filter(x=>!needle||x.name.toLowerCase().includes(needle)).sort((a,b)=>(bal(b)>0)-(bal(a)>0));
+    m.innerHTML=list.length?list.map(x=>{const b=bal(x);return '<button class="card '+(b>0?'':'paid')+'" data-id="'+esc(x.id)+'"><div class="av">'+(b>0?init(x.name):ic('check'))+'</div><div class="info"><div class="nm">'+esc(x.name)+'</div><div class="sub">'+x.ops.length+' opération(s)</div></div><div class="amt">'+(b>0?fmt(b):'Soldé')+'</div></button>'}).join(''):(data.length&&needle?'<div class="empty">Aucun client ne correspond à « '+esc(qry.trim())+' ».</div>':'<div class="empty"><b>Aucune dette pour le moment</b>Touchez « Nouvelle dette » pour commencer.</div>');
+  }else{
+    $('q').hidden=true;
+    const b=bal(p);
+    $('title').textContent=p.name;
+    $('lbl').textContent=b>0?'Reste à encaisser':'Compte soldé';
+    $('total').textContent=fmt(Math.max(0,b));
+    setFab('',null);
+    m.innerHTML='<div class="row"><button class="btn" id="adddebt">'+ic('plus')+'Ajouter une dette</button><button class="btn sec" id="addpay">Encaisser</button></div>'+
+      [...p.ops].reverse().map(o=>'<div class="op"><div><b class="'+(o.t==='debt'?'d':'p')+'">'+(o.t==='debt'?'+':'−')+' '+fmt(o.a)+'</b><div class="sub">'+(o.t==='debt'?'Dette':'Paiement'+(o.m?' · '+esc(o.m):''))+(o.n?' · '+esc(o.n):'')+'</div>'+(o.au&&/^data:audio\//.test(o.au)?'<audio controls preload="none" src="'+esc(o.au)+'" style="width:100%;min-width:220px;height:36px;margin-top:6px"></audio>':'')+'</div><div class="sub">'+dateFr(o.d)+'</div></div>').join('')+
+      '<div class="h3">Relance WhatsApp</div><div class="sub" style="margin:-4px 2px 6px">Numéro WhatsApp de '+esc(p.name)+'</div><div class="row" style="margin-top:4px"><input class="srch" style="margin:0;flex:1" id="tel" type="tel" inputmode="tel" placeholder="Ex. 70 12 34 56" aria-label="Numéro WhatsApp" value="'+esc(p.tel||'')+'"><button class="btn sec" id="savetel" style="flex:none;padding:0 18px">Enregistrer</button></div><div class="err" id="telerr"></div>'+
+      (b>0?'<div class="row" style="margin-top:0"><button class="btn wa" id="relance">'+ic('chat')+'Relancer sur WhatsApp</button></div>':'')+
+      '<div class="row"><button class="btn x" id="del">Supprimer ce client</button></div>';
+    $('adddebt').onclick=()=>openSheet('debt',p.name);
+    $('addpay').onclick=()=>openSheet('pay',p.name);
+    $('savetel').onclick=async()=>{
+      const n=normPhone($('tel').value);
+      if($('tel').value.trim()&&!n){$('telerr').textContent='Numéro invalide. Exemple : 70 12 34 56';return}
+      if(!navigator.onLine||String(p.id).startsWith('t')){$('telerr').textContent='Il faut internet et des données synchronisées pour enregistrer le numéro.';return}
+      const r=await sb.from('clients').update({whatsapp:n||null}).eq('id',p.id).select('id');
+      if(r.error||!r.data||!r.data.length){$('telerr').textContent='Enregistrement impossible. Vérifiez votre connexion.';return}
+      p.tel=n;await saveAll();$('telerr').textContent='Numéro enregistré.';$('tel').value=n;
+    };
+    const rl=$('relance');if(rl)rl.onclick=()=>{
+      const n=normPhone($('tel').value)||p.tel;
+      const txt='Bonjour '+p.name+', petit rappel : il vous reste '+fmt(b)+' à régler. Merci !';
+      window.open('https://wa.me/'+(n||'')+'?text='+encodeURIComponent(txt),'_blank');
+    };
+    $('del').onclick=async()=>{if(!navigator.onLine||queue.length){alert('Suppression possible seulement avec internet, une fois les données synchronisées.');return}if(confirm('Supprimer '+p.name+' et tout son historique ?')){const r=await sb.from('clients').delete().eq('id',p.id);if(r.error){alert('Suppression impossible.');return}data=data.filter(x=>x.id!==p.id);cur=null;await saveAll();render()}};
+  }
+}
+function normPhone(v){
+  let d=String(v||'').replace(/\D/g,'');
+  if(d.startsWith('00'))d=d.slice(2);
+  if(d.length===8)d='226'+d;
+  return /^\d{8,15}$/.test(d)?d:'';
+}
+
+// ===== Formulaire dette / paiement =====
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null;
+function openSheet(t,name){
+  mode=t;
+  $('sh').textContent=t==='debt'?(name?'Ajouter une dette':'Nouvelle dette'):'Encaisser un paiement';
+  $('fn').value=name||'';$('fn').readOnly=!!name;$('fa').value='';$('fo').value='';$('err').textContent='';
+  $('pm').hidden=t!=='pay';$('prw').hidden=t==='pay';$('arw').hidden=t==='pay';resetAud();
+  $('vbox').hidden=!(SR&&t==='debt');$('vh').textContent='Dites par exemple : « Awa 5000 savon ».';
+  if(!$('ov').classList.contains('on'))hpush();
+  $('ov').classList.add('on');
+  (name?$('fa'):$('fn')).focus();
+}
+// Historique : chaque fenêtre ouverte ajoute une entrée, pour que le bouton Retour du téléphone la ferme au lieu de quitter l'appli.
+let hd=0,skip=0;
+const hpush=()=>{try{history.pushState({k:1},'');hd++}catch(e){}};
+const hback=()=>{if(hd>0){hd--;skip++;history.back()}};
+const stopVoice=()=>{if(rec){try{rec.abort()}catch(e){}rec=null}resetAud()};
+const close=e=>{const was=$('ov').classList.contains('on');stopVoice();$('ov').classList.remove('on');if(was&&e!=='pop')hback()};
+let aud='',arec=null,achunks=[],atimer=0,astream=null;
+function resetAud(){
+  clearTimeout(atimer);
+  if(arec){arec.onstop=null;if(arec.state==='recording'){try{arec.stop()}catch(e){}}}
+  if(astream)astream.getTracks().forEach(t=>t.stop());
+  arec=null;astream=null;aud='';
+  const p=$('aprev'),t=$('arect'),m=$('ah');
+  if(p){p.hidden=true;p.removeAttribute('src')}
+  if(t)t.textContent='Enregistrer un vocal';
+  if(m)m.textContent='';
+}
+$('arec').onclick=async()=>{
+  if(arec&&arec.state==='recording'){arec.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){$('ah').textContent='Enregistrement non pris en charge sur cet appareil.';return}
+  try{astream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('ah').textContent='Micro refusé. Autorisez le micro pour KOMAM dans les réglages du téléphone.';return}
+  achunks=[];let mt='';['audio/webm;codecs=opus','audio/mp4','audio/webm'].some(t=>MediaRecorder.isTypeSupported(t)&&(mt=t));
+  const rc=new MediaRecorder(astream,mt?{mimeType:mt,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});arec=rc;
+  rc.ondataavailable=e=>{if(e.data&&e.data.size)achunks.push(e.data)};
+  rc.onstop=()=>{
+    clearTimeout(atimer);if(astream)astream.getTracks().forEach(t=>t.stop());
+    const fr=new FileReader();
+    fr.onload=()=>{aud=String(fr.result);$('aprev').src=aud;$('aprev').hidden=false;$('arect').textContent='Réenregistrer';$('ah').textContent='Vocal prêt (30 s max).'};
+    fr.readAsDataURL(new Blob(achunks,{type:rc.mimeType||mt||'audio/webm'}));
+  };
+  rc.start();$('arect').textContent='Arrêter';$('ah').textContent='Enregistrement… parlez maintenant (30 s max).';
+  atimer=setTimeout(()=>{if(arec&&arec.state==='recording')arec.stop()},30000);
+};
+$('cancel').onclick=close;
+$('ov').onclick=e=>{if(e.target===$('ov'))close()};
+$('back').onclick=()=>{if(cur){cur=null;render();hback()}};
+$('main').onclick=e=>{if(view!=='debts')return;const c=e.target.closest('.card');if(c){const first=!cur;cur=c.dataset.id;render();scrollTo(0,0);if(first)hpush()}};
+
+// ===== Dictée vocale =====
+const NUM={zero:0,'zéro':0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,vingt:20,vingts:20,trente:30,quarante:40,cinquante:50,soixante:60};
+const isNumTok=w=>/^\d+$/.test(w)||(w in NUM)||['cent','cents','mille','million','millions'].includes(w);
+function runValue(r){
+  let total=0,cur=0,prev='';
+  for(const w of r){
+    if(w==='et'){prev=w;continue}
+    if(/^\d+$/.test(w))cur+=parseInt(w,10);
+    else if(w==='cent'||w==='cents')cur=(cur||1)*100;
+    else if(w==='mille'){total+=(cur||1)*1000;cur=0}
+    else if(w==='million'||w==='millions'){total+=(cur||1)*1000000;cur=0}
+    else if(w==='vingt'||w==='vingts')cur+=(prev==='quatre'?76:20);
+    else cur+=NUM[w];
+    prev=w;
+  }
+  return total+cur;
+}
+const CURR=new Set(['franc','francs','cfa','fcfa','f','xof']);
+const LEAD_NAME=new Set(['dette','ajoute','ajouter','nouvelle','nouveau','pour','à','a','chez','le','la','monsieur','madame','un','une','de','d']);
+const LEAD_PROD=new Set(['de','du','des','d','pour','en','le','la','les','un','une','pris','acheté','achete','achat']);
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function parseVoice(text){
+  let t=String(text||'').toLowerCase().replace(/[’']/g,' ').replace(/-/g,' ');
+  for(let i=0;i<3;i++)t=t.replace(/(\d)[\s.,  ](\d{3})(?!\d)/g,'$1$2');
+  const tok=t.split(/\s+/).filter(Boolean);
+  const runs=[];
+  for(let i=0;i<tok.length;i++){
+    if(!isNumTok(tok[i]))continue;
+    let j=i;
+    while(j+1<tok.length&&(isNumTok(tok[j+1])||(tok[j+1]==='et'&&j+2<tok.length&&isNumTok(tok[j+2]))))j++;
+    runs.push({s:i,e:j,v:runValue(tok.slice(i,j+1))});
+    i=j;
+  }
+  if(!runs.length)return {name:'',amount:0,product:'',heard:tok.join(' ')};
+  const best=runs.reduce((a,b)=>b.v>a.v?b:a);
+  let before=tok.slice(0,best.s),after=tok.slice(best.e+1).filter(w=>!CURR.has(w));
+  let name='',product='';
+  while(before.length&&LEAD_NAME.has(before[0]))before.shift();
+  if(!before.length){
+    const k=after.findIndex(w=>w==='pour'||w==='à'||w==='chez');
+    if(k>=0){name=after.slice(k+1).join(' ');after=after.slice(0,k)}
+  }else{
+    name=before.slice(0,2).join(' ');
+    after=before.slice(2).concat(after);
+  }
+  while(after.length&&LEAD_PROD.has(after[0]))after.shift();
+  product=after.join(' ');
+  return {name:name.split(' ').filter(Boolean).map(cap).join(' '),amount:best.v,product,heard:tok.join(' ')};
+}
+$('mic').onclick=()=>{
+  if(!SR)return;
+  if(rec){try{rec.stop()}catch(e){}return}
+  const r=new SR();rec=r;r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=1;
+  $('mic').classList.add('rec');$('mict').textContent='Je vous écoute… (toucher pour arrêter)';$('vh').textContent='';
+  r.onresult=ev=>{
+    const txt=ev.results[0][0].transcript,p=parseVoice(txt);
+    if(p.amount>0)$('fa').value=p.amount;
+    if(p.name&&!$('fn').readOnly)$('fn').value=p.name;
+    if(p.product)$('fo').value=p.product;
+    $('vh').textContent=p.amount>0?'J’ai compris : « '+txt+' ». Vérifiez puis enregistrez.':'Montant non compris dans « '+txt+' ». Réessayez en disant le montant en chiffres.';
+  };
+  r.onerror=ev=>{
+    const e=ev&&ev.error;
+    $('vh').textContent=e==='not-allowed'||e==='service-not-allowed'?'Micro refusé. Autorisez le micro pour KOMAM dans les réglages du téléphone.':e==='network'?'La dictée demande internet. Saisissez à la main.':e==='no-speech'?'Je n’ai rien entendu. Réessayez.':'Dictée impossible pour le moment.';
+  };
+  r.onend=()=>{if(rec===r)rec=null;$('mic').classList.remove('rec');$('mict').textContent='Dicter la dette'};
+  try{r.start()}catch(e){rec=null;$('mic').classList.remove('rec');$('mict').textContent='Dicter la dette'}
+};
+$('save').onclick=async()=>{
+  const name=$('fn').value.trim(),a=parseInt($('fa').value,10),n=mode==='debt'?$('fo').value.trim():'';
+  if(arec&&arec.state==='recording'){$('err').textContent='Arrêtez d’abord l’enregistrement vocal.';return}
+  if(!name){$('err').textContent='Entrez un nom.';return}
+  if(!a||a<=0){$('err').textContent='Entrez un montant supérieur à 0.';return}
+  let p=data.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!p&&mode==='pay'){$('err').textContent='Client introuvable.';return}
+  if(p&&mode==='pay'&&a>bal(p)){$('err').textContent='Le paiement dépasse le reste à payer ('+fmt(bal(p))+').';return}
+  if(!p&&!premium&&data.length>=FREE){close();showPremium(true);return}
+  const m=mode==='pay'?$('fm').value:'',d=Date.now();
+  if(!p){p={id:'t'+uid(),name,tel:'',ops:[]};data.push(p);queue.push({k:'c',id:p.id,name,d})}
+  const oid='t'+uid();
+  const au=mode==='debt'?aud:'';
+  p.ops.push({id:oid,t:mode,a,n,m,au,d});
+  queue.push({k:'o',oid,cid:p.id,t:mode,a,n,m,au,d:d+1});
+  await saveAll();close();render();refresh();
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();close2()}});
+
+// ===== Préférences =====
+let prefs={name:'KOMAM',theme:'light',plan:'free',pin:'',shop:''};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem('prefs')||'{}'))}catch(e){}
+prefs.name='KOMAM';
+const savePrefs=()=>{try{localStorage.setItem('prefs',JSON.stringify(prefs))}catch(e){}};
+if(prefs.themeV!==2){prefs.theme='light';prefs.themeV=2;savePrefs()}
+function applyPrefs(){
+  if(prefs.theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=prefs.theme;
+  $('plan').textContent=planTxt();
+  document.title=prefs.name;
+}
+let lastFocus=null;
+const sheet2=h=>{if(!$('ov2').classList.contains('on')){lastFocus=document.activeElement;hpush()}$('sh2').innerHTML=h;$('ov2').classList.add('on');const f=$('sh2').querySelector('input,select,a,button');if(f)f.focus()};
+const close2=e=>{const was=$('ov2').classList.contains('on');$('ov2').classList.remove('on');if(was&&e!=='pop')hback();if(was&&lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus()};
+addEventListener('popstate',()=>{
+  if(skip>0){skip--;return}
+  if(hd>0)hd--;
+  if(!$('lock').hidden)return;
+  if($('ov2').classList.contains('on')){close2('pop');return}
+  if($('ov').classList.contains('on')){close('pop');return}
+  if(cur){cur=null;render()}
+});
+// Garde le clavier (Tab) à l'intérieur de la fenêtre ouverte.
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const r=!$('lock').hidden?$('lock'):$('ov2').classList.contains('on')?$('ov2'):$('ov').classList.contains('on')?$('ov'):null;
+  if(!r)return;
+  const f=[...r.querySelectorAll('button,input,select,a[href]')].filter(x=>!x.disabled&&x.offsetParent!==null);
+  if(!f.length)return;
+  const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+  else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}
+});
+$('q').oninput=e=>{qry=e.target.value;render()};
+const closeBtn=()=>{const c=$('c2');if(c)c.onclick=close2};
+
+// ===== Export / import =====
+const csvCell=v=>{let s=String(v);if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+async function exportCsv(){
+  const rows=[['Client','Date','Type','Montant (FCFA)','Moyen','Produit']];
+  data.forEach(c=>c.ops.forEach(o=>rows.push([c.name,dateFr(o.d),o.t==='debt'?'Dette':'Paiement',o.a,o.m||'',o.n||''])));
+  const csv='﻿'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+  const file=new File([csv],'komam-'+new Date().toISOString().slice(0,10)+'.csv',{type:'text/csv'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'KOMAM'});return 'Fichier prêt.'}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  return 'Fichier téléchargé.';
+}
+function importBackup(file){
+  return file.text().then(txt=>{
+    let arr;try{arr=JSON.parse(txt)}catch(e){throw new Error('Fichier illisible.')}
+    if(!Array.isArray(arr))throw new Error('Ce n’est pas une sauvegarde KOMAM.');
+    const clean=[];
+    for(const c of arr){
+      if(!c||typeof c.name!=='string'||!c.name.trim()||!Array.isArray(c.ops))throw new Error('Sauvegarde invalide.');
+      const ops=c.ops.map(o=>({t:o&&o.t,a:o&&o.a,n:String((o&&o.n)||''),m:String((o&&o.m)||''),d:o&&o.d}));
+      if(ops.some(o=>(o.t!=='debt'&&o.t!=='pay')||!Number.isInteger(o.a)||o.a<=0||!Number.isFinite(o.d)))throw new Error('Sauvegarde invalide.');
+      clean.push({name:c.name.trim(),ops:ops.sort((x,y)=>x.d-y.d)});
+    }
+    const fresh=clean.filter(c=>!data.some(x=>x.name.toLowerCase()===c.name.toLowerCase())).length;
+    if(!premium&&data.length+fresh>FREE)throw new Error('Cette sauvegarde dépasse la limite de '+FREE+' clients du plan gratuit.');
+    let added=0;
+    for(const c of clean){
+      let p=data.find(x=>x.name.toLowerCase()===c.name.toLowerCase());
+      if(!p){p={id:'t'+uid(),name:c.name,tel:'',ops:[]};data.push(p);queue.push({k:'c',id:p.id,name:p.name,d:c.ops.length?c.ops[0].d:Date.now()})}
+      for(const o of c.ops){
+        if(p.ops.some(x=>x.t===o.t&&x.a===o.a&&Math.abs(x.d-o.d)<=1))continue;
+        const oid='t'+uid();p.ops.push({id:oid,t:o.t,a:o.a,n:o.n,m:o.m,d:o.d});queue.push({k:'o',oid,cid:p.id,t:o.t,a:o.a,n:o.n,m:o.m,d:o.d+1});added++;
+      }
+      p.ops.sort((x,y)=>x.d-y.d);
+    }
+    return saveAll().then(()=>added);
+  });
+}
+$('ov2').onclick=e=>{if(e.target===$('ov2'))close2()};
+
+// ===== Aide =====
+$('help').onclick=()=>{
+  const msg=encodeURIComponent('Bonjour, j’ai besoin d’aide sur KOMAM. Mon compte : '+(prefs.acct||''));
+  sheet2('<h2>Besoin d’aide ?</h2><p class="sub" style="margin:0 0 6px">Une question, un souci avec votre compte ou un paiement ? Choisissez comment nous joindre.</p><div class="row" style="flex-direction:column"><a class="btn" href="tel:'+HELP_PHONE.replace(/\s/g,'')+'">'+ic('phone')+'Appeler maintenant</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WA_NUM+'?text='+msg+'">'+ic('chat')+'Écrire sur WhatsApp</a></div><p class="sub" style="text-align:center;margin:0">'+HELP_PHONE+'</p><div class="row"><button class="btn gh" id="c2">Fermer</button></div>');closeBtn();
+};
+
+// ===== Premium =====
+let payMethod='',parrainCode='',parrainOk=null,vTimer=0;
+function showPremium(limit){
+  payMethod='';parrainCode='';parrainOk=null;
+  const act=premium;
+  const intro=act?(prof.premium_until?'Votre Premium est actif jusqu’au '+dateFr(prof.premium_until)+'. Vous pouvez le prolonger de 12 mois.':'Votre Premium est actif à vie. Merci !'):(limit?'Vous avez atteint la limite de '+FREE+' clients du plan gratuit. ':'')+'Débloquez tout KOMAM pendant 12 mois.';
+  let h='<h2>'+(act?'Premium actif':'Passer en Premium')+'</h2><p class="sub" style="margin:0">'+esc(intro)+'</p>';
+  if(act&&!prof.premium_until){h+='<div class="row"><button class="btn gh" id="c2">Fermer</button></div>';sheet2(h);closeBtn();return}
+  h+='<div class="price"><b>'+fmt(PRICE)+'</b><span class="sub">pour 12 mois</span></div>'+
+    '<ul class="bul"><li>'+ic('check')+'<span>Clients illimités dans les dettes (gratuit : '+FREE+' clients)</span></li><li>'+ic('check')+'<span>Boutique sans limite (gratuit : essai de '+TRIAL_DAYS+' jours)</span></li><li>'+ic('check')+'<span>Parrainez vos amis et gagnez '+fmt(COMM)+' par Premium</span></li></ul>'+
+    '<label>Moyen de paiement</label><div class="chips" id="pmeth"><button class="chip" data-m="Orange Money">Orange Money</button><button class="chip" data-m="Moov Money">Moov Money</button><button class="chip" data-m="Wave">Wave</button></div>'+
+    '<label for="pcode">Code parrain (facultatif)</label><input id="pcode" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Ex. KM-7H4K2P"><div id="pmsg"></div>'+
+    '<div class="err" id="perr0"></div><div class="row" style="flex-direction:column"><button class="btn wa" id="pwa" disabled>'+ic('chat')+'Demander l’activation sur WhatsApp</button><button class="btn gh" id="chk">J’ai payé : vérifier mon accès</button><button class="btn gh" id="c2">Fermer</button></div>';
+  sheet2(h);closeBtn();
+  const refreshMsg=()=>{
+    const box=$('pmsg');
+    if(!parrainCode){box.innerHTML='';return}
+    if(parrainOk===true)box.innerHTML='<div class="tot">'+ic('check').replace('class="i"','class="i" style="display:inline;width:18px;height:18px;vertical-align:-3px"')+' Code '+esc(parrainCode)+' appliqué<br>Total à payer : <b>'+fmt(PRICE)+'</b></div>';
+    else if(parrainOk===false)box.innerHTML='<div class="err">Code introuvable. Vérifiez-le ou laissez le champ vide.</div>';
+    else if(parrainOk==='off')box.innerHTML='<div class="note">Code non vérifié (hors ligne). Total à payer : <b>'+fmt(PRICE)+'</b></div>';
+    else box.innerHTML='<div class="sub" style="margin-top:6px">Vérification du code…</div>';
+  };
+  document.querySelectorAll('#pmeth .chip').forEach(b=>b.onclick=()=>{
+    payMethod=b.dataset.m;document.querySelectorAll('#pmeth .chip').forEach(x=>x.classList.toggle('on',x===b));$('pwa').disabled=false;$('perr0').textContent='';
+  });
+  $('pcode').oninput=e=>{
+    parrainCode=e.target.value.trim().toUpperCase();parrainOk=null;refreshMsg();clearTimeout(vTimer);
+    if(!parrainCode)return;
+    if(!navigator.onLine){parrainOk='off';refreshMsg();return}
+    const mine=parrainCode;
+    vTimer=setTimeout(async()=>{
+      let ok=false;
+      try{const r=await sb.rpc('verifier_code_parrain',{p_code:mine});ok=!r.error&&r.data===true}catch(x){ok=false}
+      if(parrainCode!==mine)return;
+      parrainOk=ok;refreshMsg();
+    },450);
+  };
+  $('pwa').onclick=()=>{
+    if(!payMethod){$('perr0').textContent='Choisissez un moyen de paiement.';return}
+    const txt='Bonjour, je souhaite activer le Premium KOMAM (12 mois).\nCompte : '+(prefs.acct||'')+'\nMoyen de paiement : '+payMethod+'\nCode parrain : '+(parrainCode||'aucun')+'\nTotal à payer : '+fmt(PRICE);
+    window.open('https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(txt),'_blank');
+  };
+  $('chk').onclick=async()=>{const k=$('chk');k.disabled=true;await load();showPremium(false)};
+}
+$('planbtn').onclick=()=>showPremium(false);
+
+// ===== Boutique =====
+const SHOP_ERR={STOCK_INSUFFISANT:'Stock insuffisant.',PREMIUM_REQUIS:'Votre essai est terminé. Passez en Premium pour continuer.',PRODUIT_INTROUVABLE:'Produit introuvable. Actualisez la page.',QUANTITE_INVALIDE:'Quantité invalide.',PAIEMENT_INVALIDE:'Montant payé invalide.',CLIENT_REQUIS:'Entrez le nom du client pour le reste à payer.',LIMIT_15:'Limite de 15 clients atteinte : passez en Premium pour ajouter ce client.'};
+const shopMsg=e=>{const m=(e&&e.message)||'';for(const k in SHOP_ERR)if(m.includes(k))return SHOP_ERR[k];if(e&&e.code==='23505'||/duplicate|unique/i.test(m))return 'Ce produit existe déjà.';return 'Opération impossible. Vérifiez votre connexion.'};
+async function loadShop(){
+  if(!boutiqueOk()||!navigator.onLine||!vaultKey)return;
+  const d0=new Date();d0.setDate(1);d0.setHours(0,0,0,0);const since=d0.toISOString();
+  try{
+    let a=await sb.from('produits').select('id,nom,prix,prix_achat,stock,seuil,image').order('nom');
+    if(a.error)a=await sb.from('produits').select('id,nom,prix,stock,seuil').order('nom');
+    let b=await sb.from('ventes').select('id,produit_id,nom,quantite,prix_unitaire,prix_achat_unitaire,paye,client_nom,total,created_at').gte('created_at',since).order('created_at',{ascending:false}).limit(1000);
+    if(b.error)b=await sb.from('ventes').select('id,produit_id,nom,quantite,prix_unitaire,total,created_at').gte('created_at',since).order('created_at',{ascending:false}).limit(1000);
+    let d=await sb.from('depenses').select('id,libelle,montant,created_at').gte('created_at',since).order('created_at',{ascending:false}).limit(1000);
+    if(a.error||b.error){shopErr=true;render();return}
+    shopErr=false;shop={produits:a.data,ventes:b.data,depenses:d.error?[]:d.data};
+  }catch(e){shopErr=true;render();return}
+  try{await saveAll()}catch(e){}
+  render();
+}
+// ===== Marché (annonces publiques, table « annonces ») =====
+const MK_CATS=['Mode et vêtements','Téléphones et électronique','Maison et meuble','Alimentation','Beauté et santé','Auto et moto','Agriculture','Autre'];
+const MK_PAYS=['Burkina Faso','Côte d’Ivoire','Mali'];
+const mkOpts=(l,sel)=>l.map(x=>'<option'+(x===sel?' selected':'')+'>'+esc(x)+'</option>').join('');
+let mk={rows:[],q:'',pays:'',cat:'',mine:false,err:'',vue:(()=>{try{return localStorage.getItem('mk_vue')||'list'}catch(e){return'list'}})()};
+async function loadMarket(){
+  if(!navigator.onLine){mk.err='Le marché demande internet. Reconnectez-vous pour voir les annonces.';if(view==='market')render();return}
+  mk.err='';
+  const r=await sb.from('annonces').select('*').order('created_at',{ascending:false}).limit(200);
+  if(r.error)mk.err='Impossible de charger les annonces. Vérifiez votre connexion.';else mk.rows=r.data||[];
+  await loadCmds();await loadAcc();mkBadge();
+  if(view==='market')render();
+}
+const mkList=()=>{const n=mk.q.trim().toLowerCase();return mk.rows.filter(a=>(!mk.mine||(me&&a.user_id===me.id))&&(!mk.pays||a.pays===mk.pays)&&(!mk.cat||a.categorie===mk.cat)&&(!n||(a.titre+' '+(a.description||'')).toLowerCase().includes(n)))};
+function mkCard(a){
+  const own=me&&a.user_id===me.id,wa=normPhone(a.whatsapp);
+  const ph='<div class="ph">'+(/^https:\/\//.test(a.image_url||'')?'<img alt="" loading="lazy" src="'+esc(a.image_url)+'">':ic('box'))+'</div>';
+  const act=own?'<button class="btn x" data-del="'+esc(a.id)+'">Supprimer</button>':('<button class="btn" data-buy="'+esc(a.id)+'">Acheter</button><button class="btn sec" data-chat="'+esc(a.id)+'">Discuter</button>'+(wa?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent('Bonjour, je suis intéressé par « '+a.titre+' » sur Komam.')+'">'+ic('chat')+'WhatsApp</a>':''));
+  return '<div class="mk">'+ph+'<div class="tx"><div class="t">'+esc(a.titre)+'</div><div class="pr">'+fmt(a.prix)+'</div><div class="sub">'+esc([a.ville,a.pays].filter(Boolean).join(', '))+'</div><div class="acts">'+act+'</div></div></div>';
+}
+function mkGrid(){
+  const l=mkList();
+  $('mkgrid').innerHTML=l.length?l.map(mkCard).join(''):'<div class="sub" style="grid-column:1/-1;text-align:center;padding:30px 10px">'+(mk.mine?'Vous n’avez pas encore d’annonce. Appuyez sur « Publier une annonce ».':'Aucune annonce pour ces filtres.')+'</div>';
+}
+function renderMarket(m){
+  $('q').hidden=true;
+  $('title').textContent='Marché';
+  $('lbl').textContent='Annonces disponibles';
+  $('total').textContent=String(mk.rows.length);
+  setFab('Publier une annonce',openListing);
+  if(mk.err&&!mk.rows.length){m.innerHTML='<div class="err" style="text-align:center;padding:20px">'+esc(mk.err)+'</div><button class="btn sec" id="mkre" style="width:100%">Réessayer</button>';$('mkre').onclick=loadMarket;return}
+  m.innerHTML=mkTop()+'<div class="mkbar"><input id="mkq" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit" autocomplete="off" value="'+esc(mk.q)+'">'+
+    '<div class="r2"><select id="mkp" aria-label="Pays"><option value="">Tous les pays</option>'+mkOpts(MK_PAYS,mk.pays)+'</select><select id="mkc" aria-label="Catégorie"><option value="">Toutes catégories</option>'+mkOpts(MK_CATS,mk.cat)+'</select></div>'+
+    '<div class="r2"><select id="mks" aria-label="Annonces à afficher"><option value="">Toutes les annonces</option><option value="1"'+(mk.mine?' selected':'')+'>Mes annonces</option></select><button class="btn gh" id="mkv" type="button" style="flex:none;padding:0 16px">'+(mk.vue==='list'?'Grille':'Liste')+'</button></div></div><div class="mkgrid'+(mk.vue==='list'?' list':'')+'" id="mkgrid"></div>';
+  $('mkq').oninput=e=>{mk.q=e.target.value;mkGrid()};
+  $('mkp').onchange=e=>{mk.pays=e.target.value;mkGrid()};
+  $('mkc').onchange=e=>{mk.cat=e.target.value;mkGrid()};
+  $('mks').onchange=e=>{mk.mine=e.target.value==='1';mkGrid()};
+  $('mkv').onclick=()=>{mk.vue=mk.vue==='list'?'grid':'list';try{localStorage.setItem('mk_vue',mk.vue)}catch(e){}render()};
+  mkBindTop();
+  mkGrid();
+}
+$('main').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(view!=='market'||!b)return;
+  const a=mk.rows.find(x=>x.id===b.dataset.del);if(!a||!confirm('Supprimer cette annonce ?'))return;
+  b.disabled=true;
+  const r=await sb.from('annonces').delete().eq('id',a.id);
+  if(r.error){b.disabled=false;alert('Suppression impossible. Vérifiez votre connexion.');return}
+  const path=(a.image_url||'').split('/annonces/')[1];
+  if(path){try{await sb.storage.from('annonces').remove([decodeURIComponent(path)])}catch(x){}}
+  mk.rows=mk.rows.filter(x=>x.id!==a.id);render();
+});
+function mkPhoto(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const M=900,s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      c.toBlob(b=>b?res(b):rej(new Error('image')),'image/jpeg',.78);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('image'))};
+    img.src=u;
+  });
+}
+function openListing(){
+  if(!navigator.onLine){alert('Publier une annonce demande internet.');return}
+  if(!mkAcc.actif){openMkAccess();return}
+  sheet2('<h2>Publier une annonce</h2>'+
+    '<label for="mkt">Nom du produit</label><input id="mkt" maxlength="80" autocomplete="off">'+
+    '<label for="mkd">Description (facultatif)</label><input id="mkd" maxlength="300" autocomplete="off">'+
+    '<label for="mkpr">Prix (FCFA)</label><input id="mkpr" type="number" inputmode="numeric" min="0">'+
+    '<label for="mkcat">Catégorie</label><select id="mkcat">'+mkOpts(MK_CATS,'')+'</select>'+
+    '<label for="mkpay">Pays</label><select id="mkpay">'+mkOpts(MK_PAYS,'')+'</select>'+
+    '<label for="mkv">Ville</label><input id="mkv" maxlength="60" autocomplete="off">'+
+    '<label for="mkw">Numéro WhatsApp</label><input id="mkw" inputmode="numeric" value="'+esc(normPhone(prefs.acct))+'">'+
+    '<label for="mkph">Photo (facultatif)</label><input id="mkph" type="file" accept="image/*">'+
+    '<div class="err" id="mkerr"></div><div class="row"><button class="btn gh" id="mkcancel" type="button">Annuler</button><button class="btn" id="mkgo" type="button">Publier</button></div>');
+  $('mkcancel').onclick=close2;
+  $('mkgo').onclick=async()=>{
+    const g=id=>$(id).value.trim(),err=$('mkerr'),b=$('mkgo');err.textContent='';
+    const titre=g('mkt'),prix=parseInt($('mkpr').value,10),wa=normPhone(g('mkw'));
+    if(!titre){err.textContent='Indiquez le nom du produit.';return}
+    if(!(prix>=0)){err.textContent='Indiquez le prix.';return}
+    if(!wa){err.textContent='Numéro WhatsApp invalide. Exemple : 22670123456';return}
+    b.disabled=true;b.textContent='Publication…';
+    try{
+      let image_url=null;const f=$('mkph').files[0];
+      if(f){
+        const blob=await mkPhoto(f),path=me.id+'/'+Date.now()+'.jpg';
+        const up=await sb.storage.from('annonces').upload(path,blob,{contentType:'image/jpeg'});
+        if(up.error)throw up.error;
+        image_url=sb.storage.from('annonces').getPublicUrl(path).data.publicUrl;
+      }
+      const r=await sb.from('annonces').insert({titre,description:g('mkd'),prix,categorie:$('mkcat').value,pays:$('mkpay').value,ville:g('mkv'),whatsapp:wa,image_url});
+      if(r.error)throw r.error;
+      close2();mk.mine=true;await loadMarket();
+    }catch(x){if(/row-level security|42501/.test((x&&x.message)||'')){await loadAcc();close2();openMkAccess();return}err.textContent='Publication impossible. Vérifiez votre connexion et réessayez.';b.disabled=false;b.textContent='Publier'}
+  };
+}
+
+// ===== Commandes avec séquestre =====
+const MK_PAY={'Orange Money':'07645124 (Ouedraogo Yacouba)','Moov Money':'50902883 (Azeta Sawadogo)','Wave':'07645124 (Ouedraogo Yacouba)'}; // numéros Komam qui reçoivent l’argent
+const MK_STAT={a_payer:'À payer',paiement_declare:'Paiement en vérification',paye:'Argent sécurisé, à livrer',livre:'Livré, en attente de confirmation',a_verser:'Confirmée, versement au vendeur',verse:'Terminée',litige:'Litige en cours',a_rembourser:'Remboursement en cours',rembourse:'Remboursée',annule:'Annulée'};
+const MK_ERR={ACTION_INTERDITE:'Action impossible dans l’état actuel de la commande.',REF_INVALIDE:'Entrez la référence de la transaction (4 caractères minimum).',PROPRE_ANNONCE:'Vous ne pouvez pas acheter votre propre annonce.',ANNONCE_INTROUVABLE:'Cette annonce n’existe plus.',COMMANDE_INTROUVABLE:'Commande introuvable.',ADMIN_REQUIS:'Accès réservé à l’administrateur.',COMPTE_INTROUVABLE:'Aucun compte avec cet identifiant.'};
+const mkMsg=e=>{const m=(e&&e.message)||'';for(const k in MK_ERR)if(m.includes(k))return MK_ERR[k];return 'Opération impossible. Vérifiez votre connexion.'};
+let cmds=[];
+async function loadCmds(){if(!navigator.onLine)return;const r=await sb.from('commandes').select('*').order('created_at',{ascending:false}).limit(150);if(!r.error)cmds=r.data||[]}
+const cmdAct=(id,a,t,m)=>sb.rpc('commande_action',{p_id:id,p_action:a,p_texte:t||null,p_moyen:m||null});
+const cmdRole=c=>me&&c.acheteur_id===me.id?'acheteur':(me&&c.vendeur_id===me.id?'vendeur':'admin');
+const cmdMine=c=>cmdRole(c)!=='admin';
+const cmdTodo=c=>{const r=cmdRole(c);return (r==='acheteur'&&(c.statut==='a_payer'||c.statut==='livre'))||(r==='vendeur'&&c.statut==='paye')};
+const cmdAdm=c=>['paiement_declare','a_verser','a_rembourser','litige'].includes(c.statut)||(c.statut==='livre'&&c.livre_at&&Date.now()-Date.parse(c.livre_at)>3*864e5);
+function mkTop(){
+  const n=cmds.filter(cmdTodo).length,an=prof.est_admin?cmds.filter(cmdAdm).length:0;
+  return '<div class="mktop"><button class="btn sec" id="mkmy" type="button">Mes commandes'+(n?' ('+n+')':'')+'</button><button class="btn sec" id="mkmsg" type="button">Messages</button>'+(prof.est_admin?'<button class="btn gh" id="mkadm" type="button">Admin'+(an?' ('+an+')':'')+'</button>':'')+'</div>'+mkNotifBtn()+mkAccTxt();
+}
+function mkBindTop(){$('mkmy').onclick=openMyCmds;$('mkmsg').onclick=openMsgs;const nb=$('mknot');if(nb)nb.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}render()};const a=$('mkadm');if(a)a.onclick=openCmdAdmin}
+$('main').addEventListener('click',e=>{
+  const b=e.target.closest('[data-buy]');if(view!=='market'||!b)return;
+  const a=mk.rows.find(x=>x.id===b.dataset.buy);if(!a)return;
+  sheet2('<h2>Acheter en sécurité</h2><p class="sub" style="margin:0">'+esc(a.titre)+'</p><div class="price"><b>'+fmt(a.prix)+'</b><span class="sub">à payer à Komam</span></div><ul class="bul"><li>'+ic('shield')+'<span>Votre argent est bloqué chez Komam jusqu’à votre confirmation de réception.</span></li><li>'+ic('check')+'<span>Le vendeur n’est payé qu’après votre confirmation.</span></li></ul><div class="err" id="cmerr"></div><div class="row"><button class="btn gh" id="cmno" type="button">Annuler</button><button class="btn" id="cmok" type="button">Commander</button></div>');
+  $('cmno').onclick=close2;
+  $('cmok').onclick=async()=>{
+    $('cmok').disabled=true;
+    const r=await sb.rpc('commande_creer',{p_annonce:a.id,p_compte:prefs.acct||''});
+    if(r.error){$('cmerr').textContent=mkMsg(r.error);$('cmok').disabled=false;return}
+    await loadCmds();cmds.some(x=>x.id===r.data)?openCmd(r.data):close2();
+  };
+});
+function openMyCmds(){
+  const l=cmds.filter(cmdMine);
+  sheet2('<h2>Mes commandes</h2>'+(l.length?l.map(c=>'<button class="card" data-cmd="'+esc(c.id)+'"><div class="av">'+ic(cmdTodo(c)?'receipt':'box')+'</div><div class="info"><div class="nm">'+esc(c.titre)+'</div><div class="sub">'+(cmdRole(c)==='acheteur'?'Achat':'Vente')+' · '+esc(MK_STAT[c.statut]||c.statut)+'</div></div><div class="amt">'+fmt(c.prix)+'</div></button>').join(''):'<p class="sub">Aucune commande pour le moment.</p>')+'<div class="row"><button class="btn gh" id="c2">Fermer</button></div>');
+  closeBtn();$('sh2').querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>openCmd(b.dataset.cmd));
+}
+function openCmd(id){
+  const c=cmds.find(x=>x.id===id);if(!c){close2();return}
+  const role=cmdRole(c),buy=role==='acheteur',net=c.prix-c.commission;
+  let h='<h2>'+esc(c.titre)+'</h2><div class="price"><b>'+fmt(c.prix)+'</b><span class="sub">'+esc(MK_STAT[c.statut]||c.statut)+'</span></div>',acts='';
+  const p=t=>'<p class="sub" style="margin:8px 0 0">'+t+'</p>';
+  if(buy&&c.statut==='a_payer'){
+    h+=p('Envoyez exactement '+fmt(c.prix)+' à Komam avec un de ces moyens, puis saisissez la référence reçue par SMS.')+'<div class="chips" id="cmeth" style="margin-top:10px">'+Object.keys(MK_PAY).map(m=>'<button class="chip" data-m="'+esc(m)+'" type="button">'+esc(m)+'</button>').join('')+'</div><div id="cmnum" style="margin:10px 0;font-weight:700"></div><label for="cmref">Référence de la transaction</label><input id="cmref" maxlength="40" autocomplete="off">';
+    acts='<button class="btn" id="cmpay" type="button" disabled>J’ai payé</button><button class="btn x" id="cmcan" type="button">Annuler la commande</button>';
+  }else if(c.statut==='paiement_declare')h+=p(buy?'Komam vérifie votre paiement. Le statut change ici dès qu’il est confirmé.':'Komam vérifie le paiement de l’acheteur.');
+  else if(c.statut==='paye'){
+    h+=p(buy?'Votre argent est sécurisé chez Komam. Le vendeur prépare la livraison.':'Le paiement est sécurisé chez Komam. Livrez le produit, puis appuyez sur « J’ai livré ». Vous recevrez '+fmt(net)+' (commission '+fmt(c.commission)+').');
+    if(!buy)acts='<button class="btn" id="cmliv" type="button">J’ai livré</button>';
+  }else if(c.statut==='livre'){
+    h+=p(buy?'Le vendeur indique avoir livré. Confirmez dès que vous avez reçu le produit. Sans réponse après 3 jours, Komam pourra libérer le paiement.':'En attente de la confirmation de l’acheteur.');
+    if(buy)acts='<button class="btn" id="cmrec" type="button">J’ai reçu le produit</button>';
+  }else if(c.statut==='a_verser')h+=p(buy?'Merci ! Komam verse l’argent au vendeur.':'Komam va vous verser '+fmt(net)+' sur le numéro de l’annonce.');
+  else if(c.statut==='litige')h+=p('Komam examine le problème signalé'+(c.motif_litige?' : '+esc(c.motif_litige):'')+'. Vous serez contacté.');
+  else if(c.statut==='a_rembourser')h+=p(buy?'Komam vous rembourse '+fmt(c.prix)+'.':'La commande est remboursée à l’acheteur.');
+  if(role!=='admin'&&['paye','livre'].includes(c.statut))h+='<label for="cmmot">Un problème ? Décrivez-le</label><input id="cmmot" maxlength="300" autocomplete="off">';
+  h+='<div class="err" id="cmerr"></div><div class="row" style="flex-direction:column">'+acts+(['paye','livre'].includes(c.statut)&&role!=='admin'?'<button class="btn x" id="cmsig" type="button">Signaler un problème</button>':'')+(c.annonce_id&&role!=='admin'?'<button class="btn sec" id="cmchat" type="button">'+(buy?'Discuter avec le vendeur':'Discuter avec l’acheteur')+'</button>':'')+'<button class="btn gh" id="cmback" type="button">Retour</button></div>';
+  sheet2(h);
+  const run=async(a,t,m)=>{
+    document.querySelectorAll('#sh2 .btn').forEach(x=>x.disabled=true);
+    const r=await cmdAct(c.id,a,t,m);
+    if(r.error){$('cmerr').textContent=mkMsg(r.error);document.querySelectorAll('#sh2 .btn').forEach(x=>x.disabled=false);return}
+    await loadCmds();openCmd(c.id);
+  };
+  $('cmback').onclick=openMyCmds;
+  if($('cmchat'))$('cmchat').onclick=()=>openChat(c.annonce_id,c.acheteur_id,c.titre,()=>openCmd(c.id));
+  let moy='';
+  document.querySelectorAll('#cmeth .chip').forEach(b=>b.onclick=()=>{
+    moy=b.dataset.m;document.querySelectorAll('#cmeth .chip').forEach(x=>x.classList.toggle('on',x===b));
+    $('cmnum').textContent=MK_PAY[moy]?'Envoyer à : '+MK_PAY[moy]:'Numéro non disponible : contactez l’aide '+HELP_PHONE;
+    $('cmpay').disabled=!MK_PAY[moy];
+  });
+  if($('cmpay'))$('cmpay').onclick=()=>{const ref=$('cmref').value.trim();if(ref.length<4){$('cmerr').textContent=MK_ERR.REF_INVALIDE;return}run('declarer',ref,moy)};
+  if($('cmcan'))$('cmcan').onclick=()=>{if(confirm('Annuler cette commande ?'))run('annuler')};
+  if($('cmliv'))$('cmliv').onclick=()=>run('livrer');
+  if($('cmrec'))$('cmrec').onclick=()=>{if(confirm('Confirmer que vous avez bien reçu le produit ? L’argent sera versé au vendeur.'))run('recu')};
+  if($('cmsig'))$('cmsig').onclick=()=>{const t=$('cmmot').value.trim();if(t.length<5){$('cmerr').textContent='Décrivez le problème en quelques mots.';return}run('signaler',t)};
+}
+function openCmdAdmin(){
+  const l=cmds.filter(cmdAdm);
+  const B=(a,id,t,cls)=>'<button class="btn '+(cls||'sec')+'" data-ca="'+a+'" data-id="'+esc(id)+'" type="button">'+t+'</button>';
+  const row=c=>{
+    const net=c.prix-c.commission,wa=normPhone(c.vendeur_tel);let b='';
+    if(c.statut==='paiement_declare')b=B('confirmer_paiement',c.id,'Paiement reçu','')+B('refuser_paiement',c.id,'Refuser','x');
+    else if(c.statut==='a_verser')b='<div class="sub">À verser au vendeur : <b>'+fmt(net)+'</b></div>'+B('cloturer',c.id,'Marquer versé','');
+    else if(c.statut==='a_rembourser')b='<div class="sub">À rembourser à l’acheteur : <b>'+fmt(c.prix)+'</b></div>'+B('cloturer',c.id,'Marquer remboursé','');
+    else b=B('liberer',c.id,'Payer le vendeur','')+B('rembourser',c.id,'Rembourser','x');
+    return '<div class="card" style="display:block"><div class="nm">'+esc(c.titre)+' · '+fmt(c.prix)+'</div><div class="sub">'+esc(MK_STAT[c.statut])+'</div><div class="sub">Acheteur : '+esc(c.acheteur_compte||'?')+'</div><div class="sub">Vendeur : '+esc(c.vendeur_tel)+(wa?' · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'+
+      (c.ref_paiement?'<div class="sub">Réf. '+esc(c.moyen||'')+' '+esc(c.ref_paiement)+'</div>':'')+(c.motif_litige?'<div class="sub">Motif : '+esc(c.motif_litige)+'</div>':'')+'<div class="row">'+b+(c.annonce_id?'<button class="btn gh" data-ch="'+esc(c.id)+'" type="button">Voir le chat</button>':'')+'</div></div>';
+  };
+  sheet2('<h2>Paiements à gérer</h2>'+admAcc()+(l.length?l.map(row).join(''):'<p class="sub">Rien à traiter pour le moment.</p>')+'<div class="err" id="cmerr"></div><div class="row"><button class="btn gh" id="c2">Fermer</button></div>');
+  closeBtn();bindAdmAcc();
+  $('sh2').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const c=cmds.find(x=>x.id===b.dataset.ch);if(c)openChat(c.annonce_id,c.acheteur_id,c.titre,openCmdAdmin)});
+  $('sh2').querySelectorAll('[data-ca]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('Confirmer cette action ?'))return;
+    b.disabled=true;const r=await cmdAct(b.dataset.id,b.dataset.ca);
+    if(r.error){$('cmerr').textContent=mkMsg(r.error);b.disabled=false;return}
+    await loadCmds();openCmdAdmin();
+  });
+}
+
+// ===== Accès vendeur au Marché : essai 15 jours, puis 5 500 FCFA pour 12 mois =====
+const MK_PRICE=5500,MK_TRIAL=15;
+let mkAcc={actif:false,essai_debut:null,jusqua:null};
+async function loadAcc(){if(!navigator.onLine)return;const r=await sb.rpc('marche_statut');if(!r.error&&r.data)mkAcc=r.data}
+const mkTrialLeft=()=>mkAcc.essai_debut?Math.ceil((Date.parse(mkAcc.essai_debut)+MK_TRIAL*864e5-Date.now())/864e5):0;
+function mkAccTxt(){
+  let t='';const d=mkTrialLeft();
+  if(mkAcc.jusqua&&Date.parse(mkAcc.jusqua)>Date.now())t='Accès vendeur actif jusqu’au '+dateFr(mkAcc.jusqua);
+  else if(d>0)t='Essai gratuit : '+d+' jour'+(d>1?'s':'')+' restant'+(d>1?'s':'');
+  return t?'<div class="sub" style="margin:-2px 0 10px">'+esc(t)+'</div>':'';
+}
+function openMkAccess(){
+  const fresh=!mkAcc.essai_debut&&!mkAcc.jusqua;
+  sheet2('<h2>Vendre sur le Marché</h2><p class="sub" style="margin:0">'+(fresh?'Publiez vos annonces gratuitement pendant '+MK_TRIAL+' jours.':'Votre essai est terminé. Activez l’accès vendeur pour publier de nouvelles annonces.')+'</p>'+
+    (fresh?'<div class="row"><button class="btn" id="mkess" type="button">Commencer l’essai gratuit</button></div>':'')+
+    '<div class="price"><b>'+fmt(MK_PRICE)+'</b><span class="sub">pour 12 mois</span></div>'+
+    '<label>Moyen de paiement</label><div class="chips" id="mkam">'+Object.keys(MK_PAY).map(m=>'<button class="chip" data-m="'+esc(m)+'" type="button">'+esc(m)+'</button>').join('')+'</div><div id="mkanum" style="margin:10px 0;font-weight:700"></div>'+
+    '<div class="err" id="mkaerr"></div><div class="row" style="flex-direction:column"><button class="btn wa" id="mkawa" type="button" disabled>'+ic('chat')+'Demander l’activation sur WhatsApp</button><button class="btn gh" id="mkachk" type="button">J’ai payé : vérifier mon accès</button><button class="btn gh" id="c2" type="button">Fermer</button></div>');
+  closeBtn();
+  let moy='';
+  if($('mkess'))$('mkess').onclick=async()=>{$('mkess').disabled=true;const r=await sb.rpc('demarrer_essai_marche');if(r.error){$('mkaerr').textContent=mkMsg(r.error);$('mkess').disabled=false;return}await loadAcc();close2();render();openListing()};
+  document.querySelectorAll('#mkam .chip').forEach(b=>b.onclick=()=>{moy=b.dataset.m;document.querySelectorAll('#mkam .chip').forEach(x=>x.classList.toggle('on',x===b));$('mkanum').textContent='Envoyez '+fmt(MK_PRICE)+' à : '+MK_PAY[moy];$('mkawa').disabled=false});
+  $('mkawa').onclick=()=>window.open('https://wa.me/'+WA_NUM+'?text='+encodeURIComponent('Bonjour, j’ai payé '+fmt(MK_PRICE)+' par '+moy+' pour l’accès vendeur au Marché Komam. Mon compte : '+(prefs.acct||'')),'_blank');
+  $('mkachk').onclick=async()=>{await loadAcc();if(mkAcc.actif){close2();render();openListing()}else $('mkaerr').textContent='Accès pas encore activé. Après votre paiement, demandez l’activation sur WhatsApp.'};
+}
+const admAcc=()=>'<div class="h3" style="margin-top:6px">Activer l’accès Marché (12 mois)</div><label for="amc">Compte du vendeur (numéro ou email)</label><input id="amc" autocomplete="off" placeholder="Ex. 70123456"><div class="row"><button class="btn sec" id="amok" type="button">Activer</button></div><div class="err" id="amerr"></div><div class="h3">Commandes à traiter</div>';
+function bindAdmAcc(){
+  $('amok').onclick=async()=>{
+    const c=$('amc').value.trim();if(!c){$('amerr').style.color='';$('amerr').textContent='Entrez le compte du vendeur.';return}
+    $('amok').disabled=true;const r=await sb.rpc('admin_activer_marche',{p_compte:c});$('amok').disabled=false;
+    $('amerr').style.color=r.error?'':'var(--ok)';$('amerr').textContent=r.error?mkMsg(r.error):'Accès activé jusqu’au '+dateFr(r.data);
+  };
+}
+
+// ===== Chat acheteur-vendeur (par annonce) =====
+MK_ERR.MESSAGE_INVALIDE='Message vide ou trop long (500 caractères maximum).';
+let chTimer=0;
+const chTime=t=>new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+$('main').addEventListener('click',e=>{
+  const b=e.target.closest('[data-chat]');if(view!=='market'||!b)return;
+  const a=mk.rows.find(x=>x.id===b.dataset.chat);if(a)openChat(a.id,me.id,a.titre);
+});
+function openChat(annonceId,acheteurId,titre,back){
+  if(!annonceId)return;
+  const ro=back===openCmdAdmin;
+  sheet2('<h2>'+esc(titre)+'</h2><p class="sub" style="margin:0">Ne payez jamais en dehors de Komam et ne partagez jamais votre code PIN.</p><div class="chat" id="chmsgs"><div class="sub">Chargement…</div></div><div class="err" id="cherr"></div>'+
+    (ro?'':'<div class="row"><input id="chtxt" maxlength="500" autocomplete="off" placeholder="Votre message" style="flex:1"><button class="btn" id="chsend" type="button">Envoyer</button></div>')+
+    '<div class="row"><button class="btn gh" id="chback" type="button">Retour</button></div>');
+  $('chback').onclick=()=>{clearInterval(chTimer);(back||openMsgs)()};
+  let last='';
+  const load=async()=>{
+    if(!$('chmsgs'))return;
+    const r=await sb.from('messages').select('*').eq('annonce_id',annonceId).eq('acheteur_id',acheteurId).order('created_at',{ascending:true}).limit(200);
+    const box=$('chmsgs');if(r.error||!box)return;
+    const key=r.data.length+':'+(r.data.length?r.data[r.data.length-1].id:'');
+    if(key===last)return;last=key;
+    const down=!box.dataset.init||box.scrollHeight-box.scrollTop-box.clientHeight<60;box.dataset.init='1';
+    box.innerHTML=r.data.length?r.data.map(m=>'<div class="cb '+(m.expediteur_id===me.id?'me':'th')+'">'+esc(m.texte)+'<time>'+chTime(m.created_at)+'</time></div>').join(''):'<div class="sub">Aucun message pour le moment.'+(ro?'':' Écrivez le premier.')+'</div>';
+    if(down)box.scrollTop=box.scrollHeight;
+    mkMarkSeen(annonceId,acheteurId,r.data);
+  };
+  if(!ro){
+    const send=async()=>{
+      const t=$('chtxt').value.trim();if(!t)return;
+      $('chsend').disabled=true;
+      const r=await sb.rpc('message_envoyer',{p_annonce:annonceId,p_acheteur:acheteurId,p_texte:t});
+      if(!$('chsend'))return;$('chsend').disabled=false;
+      if(r.error){$('cherr').textContent=mkMsg(r.error);return}
+      $('cherr').textContent='';$('chtxt').value='';await load();
+    };
+    $('chsend').onclick=send;$('chtxt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send()}};
+  }
+  load();clearInterval(chTimer);
+  chTimer=setInterval(()=>{if(!$('chmsgs')){clearInterval(chTimer);return}load()},5000);
+}
+async function openMsgs(){
+  sheet2('<h2>Messages</h2><p class="sub">Chargement…</p>');
+  const r=await sb.from('messages').select('*').order('created_at',{ascending:false}).limit(300);
+  if(r.error){sheet2('<h2>Messages</h2><p class="sub">Impossible de charger les messages. Vérifiez votre connexion.</p><div class="row"><button class="btn gh" id="c2" type="button">Fermer</button></div>');closeBtn();return}
+  const seen={},l=[];
+  r.data.forEach(m=>{if(!m.annonce_id||(m.acheteur_id!==me.id&&m.vendeur_id!==me.id))return;const k=m.annonce_id+m.acheteur_id;if(!seen[k]){seen[k]=1;l.push(m)}});
+  sheet2('<h2>Messages</h2>'+(l.length?l.map((m,i)=>'<button class="card" data-i="'+i+'"><div class="av">'+ic('chat')+'</div><div class="info"><div class="nm">'+esc(m.titre)+'</div><div class="sub">'+(m.acheteur_id===me.id?'Vendeur':'Acheteur')+' · '+esc(m.texte.slice(0,40))+'</div></div></button>').join(''):'<p class="sub">Aucune conversation. Appuyez sur « Discuter » sur une annonce.</p>')+'<div class="row"><button class="btn gh" id="c2" type="button">Fermer</button></div>');
+  closeBtn();
+  $('sh2').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const m=l[b.dataset.i];openChat(m.annonce_id,m.acheteur_id,m.titre)});
+}
+
+// ===== Alertes : messages non lus et commandes à traiter =====
+let notif={msgs:[],cnt:-1};
+const nSeen=()=>{try{return JSON.parse(localStorage.getItem(K('mkseen'))||'{}')}catch(e){return{}}};
+function nBase(){let b=+localStorage.getItem(K('mkbase'))||0;if(!b){b=Date.now();try{localStorage.setItem(K('mkbase'),String(b))}catch(e){}}return b}
+function unreadConvs(){
+  if(!me)return[];
+  const sm=nSeen(),base=nBase(),done={},out=[];
+  notif.msgs.forEach(m=>{
+    if(!m.annonce_id||(m.acheteur_id!==me.id&&m.vendeur_id!==me.id))return;
+    const k=m.annonce_id+':'+m.acheteur_id;if(done[k])return;done[k]=1;
+    if(m.expediteur_id!==me.id&&Date.parse(m.created_at)>Math.max(sm[k]||0,base))out.push(m);
+  });
+  return out;
+}
+const nTotal=()=>unreadConvs().length+cmds.filter(cmdTodo).length+(prof.est_admin?cmds.filter(cmdAdm).length:0);
+function mkBadge(){const n=nTotal(),b=$('nmb');if(!b)return;b.hidden=!n;b.textContent=n>9?'9+':String(n)}
+function mkMarkSeen(aid,bid,rows){
+  const last=rows.length?Date.parse(rows[rows.length-1].created_at):0;if(!last)return;
+  const sm=nSeen(),k=aid+':'+bid;sm[k]=Math.max(sm[k]||0,last);
+  try{localStorage.setItem(K('mkseen'),JSON.stringify(sm))}catch(e){}
+  mkBadge();
+}
+function mkNotify(txt){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const o={body:txt,icon:'icon-192.png',tag:'komam-marche'};
+  if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification('Komam',o):new Notification('Komam',o)).catch(()=>{});
+}
+async function notifPoll(){
+  if(!me||!vaultKey||!$('lock').hidden||!navigator.onLine)return;
+  const r=await sb.from('messages').select('*').order('created_at',{ascending:false}).limit(100);
+  if(!r.error)notif.msgs=r.data||[];
+  await loadCmds();
+  const n=nTotal();
+  if(notif.cnt>=0&&n>notif.cnt&&document.hidden)mkNotify('Vous avez du nouveau sur le Marché.');
+  notif.cnt=n;mkBadge();
+}
+setInterval(notifPoll,45000);setTimeout(notifPoll,5000);
+function mkNotifBtn(){return('Notification' in window&&Notification.permission==='default')?'<button class="btn gh" id="mknot" type="button" style="width:100%;margin:0 0 10px;padding:10px">Activer les alertes (messages, commandes)</button>':''}
+
+function setView(v){
+  if(view===v)return;
+  if(cur){cur=null;hback()}
+  view=v;render();scrollTo(0,0);
+  if(v==='shop')loadShop();
+  if(v==='ref')loadRef();
+  if(v==='market')loadMarket();
+}
+$('nd').onclick=()=>setView('debts');$('ns').onclick=()=>setView('shop');$('nr').onclick=()=>setView('ref');$('nm').onclick=()=>setView('market');
+const pimg=x=>'<div class="pimg">'+(x.image&&/^data:image\//.test(x.image)?'<img alt="" src="'+esc(x.image)+'">':ic('box'))+'</div>';
+function renderShop(m){
+  $('q').hidden=true;
+  $('title').textContent=prefs.shop||'Ma boutique';
+  const st=boutiqueState();
+  if(st.s==='new'){
+    $('lbl').textContent='Gestion de boutique';$('total').textContent='Essai gratuit';setFab('',null);
+    m.innerHTML='<div class="empty" style="padding-bottom:10px"><b>Gérez votre boutique avec KOMAM</b>Stock, ventes, bénéfices, dépenses et ventes à crédit, au même endroit.</div><ul class="bul" style="padding:0 8px"><li>'+ic('check')+'<span>Produits avec photo, prix d’achat et prix de vente</span></li><li>'+ic('check')+'<span>Tableau de bord : ventes, bénéfice, dépenses</span></li><li>'+ic('check')+'<span>Reçu à envoyer au client sur WhatsApp</span></li></ul><div class="row"><button class="btn" id="startTrial">Commencer l’essai gratuit de '+TRIAL_DAYS+' jours</button></div><div class="err" id="terr" style="text-align:center"></div><div class="sub" style="text-align:center">Ensuite : Premium à '+fmt(PRICE)+' pour 12 mois.</div>';
+    $('startTrial').onclick=async()=>{
+      if(!navigator.onLine){$('terr').textContent='Il faut internet pour démarrer l’essai.';return}
+      $('startTrial').disabled=true;
+      const r=await sb.rpc('demarrer_essai_boutique');
+      if(r.error||!r.data){$('startTrial').disabled=false;$('terr').textContent='Impossible de démarrer l’essai. Vérifiez votre connexion.';return}
+      prof.boutique_essai_debut=r.data;await saveAll();render();loadShop();
+    };
+    return;
+  }
+  if(st.s==='expired'){
+    $('lbl').textContent='Gestion de boutique';$('total').textContent='Essai terminé';setFab('',null);
+    m.innerHTML='<div class="empty"><b>Votre essai gratuit est terminé</b>Passez en Premium pour retrouver vos produits, vos ventes et continuer à vendre. Vos données sont conservées.</div><div class="row"><button class="btn" id="goprem">Passer en Premium · '+fmt(PRICE)+'</button></div>';
+    $('goprem').onclick=()=>showPremium(false);
+    return;
+  }
+  const now=new Date(),dayStr=now.toDateString();
+  const isDay=d=>new Date(d).toDateString()===dayStr;
+  const isMonth=d=>{const t=new Date(d);return t.getMonth()===now.getMonth()&&t.getFullYear()===now.getFullYear()};
+  $('lbl').textContent='Ventes d’aujourd’hui';
+  $('total').textContent=fmt(sum(shop.ventes.filter(v=>isDay(v.created_at)),v=>Number(v.total)));
+  const fabs={home:['Vendre',openSale],prod:['Nouveau produit',()=>openProductForm()],sales:['Vendre',openSale],exp:['Nouvelle dépense',openExpense]};
+  setFab(fabs[shopTab][0],fabs[shopTab][1]);
+  let h='';
+  if(st.s==='trial')h+='<div class="note">Essai gratuit : il vous reste <b>'+st.days+' jour'+(st.days>1?'s':'')+'</b>. Passez en Premium pour continuer ensuite.</div>';
+  if(shopErr)h+='<div class="alert">Impossible de charger la boutique. Vérifiez votre connexion.</div>';
+  h+='<div class="seg" role="tablist">'+[['home','Résumé'],['prod','Produits'],['sales','Ventes'],['exp','Dépenses']].map(t=>'<button data-t="'+t[0]+'" class="'+(shopTab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>';
+  if(shopTab==='home'){
+    const inP=period==='day'?isDay:isMonth;
+    const vs=shop.ventes.filter(v=>inP(v.created_at)),ds=shop.depenses.filter(d=>inP(d.created_at));
+    const ca=sum(vs,v=>Number(v.total)),ben=sum(vs,v=>(v.prix_unitaire-(v.prix_achat_unitaire||0))*v.quantite),dep=sum(ds,d=>d.montant),net=ben-dep;
+    const low=shop.produits.filter(x=>x.stock<=x.seuil);
+    const top={};vs.forEach(v=>{top[v.nom]=(top[v.nom]||0)+v.quantite});
+    const tops=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    h+='<div class="seg"><button data-p="day" class="'+(period==='day'?'on':'')+'">Aujourd’hui</button><button data-p="month" class="'+(period==='month'?'on':'')+'">Ce mois-ci</button></div>'+
+      '<div class="tiles"><div class="tile"><div class="k">Ventes</div><div class="v">'+fmt(ca)+'</div></div><div class="tile"><div class="k">Bénéfice</div><div class="v g">'+fmt(ben)+'</div></div><div class="tile"><div class="k">Dépenses</div><div class="v r">'+fmt(dep)+'</div></div><div class="tile"><div class="k">Résultat net</div><div class="v '+(net>=0?'g':'r')+'">'+fmt(net)+'</div></div>'+
+      '<div class="tile wide"><div><div class="k">Valeur du stock (prix d’achat)</div><div class="v">'+fmt(sum(shop.produits,x=>x.stock*(x.prix_achat||0)))+'</div></div><div class="sub">'+shop.produits.length+' produit'+(shop.produits.length>1?'s':'')+'</div></div></div>';
+    if(low.length)h+='<div class="alert">⚠ Bientôt épuisé : '+low.slice(0,3).map(x=>esc(x.nom)).join(', ')+(low.length>3?' et '+(low.length-3)+' autre(s)':'')+'</div>';
+    if(tops.length)h+='<div class="h3">Produits les plus vendus</div>'+tops.map(t=>'<div class="op"><b>'+esc(t[0])+'</b><span class="sub">'+t[1]+' vendu'+(t[1]>1?'s':'')+'</span></div>').join('');
+    h+='<div class="row"><button class="btn sec" id="sh-sale">'+ic('receipt')+'Vendre</button><button class="btn sec" id="sh-exp">Dépense</button></div>';
+  }else if(shopTab==='prod'){
+    h+=shop.produits.length?shop.produits.map(x=>{const ok=x.stock>x.seuil;return '<button class="card '+(ok?'paid':'')+'" data-pid="'+esc(x.id)+'">'+pimg(x)+'<div class="info"><div class="nm">'+esc(x.nom)+'</div><div class="sub">Vente '+fmt(x.prix)+(x.prix_achat?' · achat '+fmt(x.prix_achat):'')+'</div></div><div class="amt s '+(ok?'g':'low')+'">'+(x.stock>0?x.stock+' en stock':'Rupture')+'</div></button>'}).join(''):'<div class="empty"><b>Aucun produit</b>Touchez « Nouveau produit » pour ajouter le premier.</div>';
+  }else if(shopTab==='sales'){
+    const vs=shop.ventes;
+    h+='<div class="sub" style="margin:0 2px 6px">Ce mois-ci : <b>'+fmt(sum(vs,v=>Number(v.total)))+'</b> · '+vs.length+' vente'+(vs.length>1?'s':'')+'</div>';
+    h+=vs.length?vs.map(v=>{const pay=v.paye==null?Number(v.total):Number(v.paye),reste=Number(v.total)-pay;const t=new Date(v.created_at);return '<div class="op"><div><b class="p">+ '+fmt(Number(v.total))+'</b>'+(reste>0?'<span class="badge">Crédit '+fmt(reste)+'</span>':'')+'<div class="sub">'+v.quantite+' × '+esc(v.nom)+' · '+fmt(v.prix_unitaire)+(v.client_nom?' · '+esc(v.client_nom):'')+'</div><div class="sub">'+dateFr(t)+' '+t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</div></div><button class="ib" style="background:var(--o100);color:var(--o700)" data-rc="'+esc(v.id)+'" aria-label="Envoyer le reçu">'+ic('share')+'</button></div>'}).join(''):'<div class="empty"><b>Aucune vente ce mois-ci</b>Touchez « Vendre » pour enregistrer la première.</div>';
+  }else{
+    const ds=shop.depenses;
+    h+='<div class="sub" style="margin:0 2px 6px">Ce mois-ci : <b>'+fmt(sum(ds,d=>d.montant))+'</b></div>';
+    h+=ds.length?ds.map(d=>'<div class="op"><div><b class="d">− '+fmt(d.montant)+'</b><div class="sub">'+esc(d.libelle)+'</div></div><div class="sub">'+dateFr(d.created_at)+'</div></div>').join(''):'<div class="empty"><b>Aucune dépense ce mois-ci</b>Notez vos achats et charges pour voir votre vrai bénéfice.</div>';
+  }
+  m.innerHTML=h;
+  m.querySelectorAll('.seg [data-t]').forEach(b=>b.onclick=()=>{shopTab=b.dataset.t;render()});
+  m.querySelectorAll('.seg [data-p]').forEach(b=>b.onclick=()=>{period=b.dataset.p;render()});
+  m.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>openProductForm(b.dataset.pid));
+  m.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{const v=shop.ventes.find(x=>x.id===b.dataset.rc);if(v)sendReceipt(receiptOf(v))});
+  const s1=$('sh-sale');if(s1)s1.onclick=openSale;const s2=$('sh-exp');if(s2)s2.onclick=openExpense;
+}
+function receiptOf(v){
+  const tot=Number(v.total),pay=v.paye==null?tot:Number(v.paye);
+  return {nom:v.nom,q:v.quantite,px:v.prix_unitaire,tot,pay,reste:tot-pay,client:v.client_nom||'',d:v.created_at,ref:refOf(v.id)};
+}
+const refOf=id=>String(id||'').replace(/[^0-9a-z]/gi,'').slice(0,8).toUpperCase();
+function receiptText(r){
+  const dt=new Date(r.d);
+  return '🧾 Reçu '+(r.ref?'N° '+r.ref+' ':'')+'· '+(prefs.shop||'Ma boutique')+'\n'+dateFr(dt)+' '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'\n'+r.q+' × '+r.nom+' à '+fmt(r.px)+'\nTotal : '+fmt(r.tot)+'\nPayé : '+fmt(r.pay)+(r.reste>0?'\nReste à payer : '+fmt(r.reste):'')+'\nMerci pour votre confiance !'+(r.ref?'\nRéférence '+r.ref+' · enregistré dans KOMAM, non modifiable':'');
+}
+function sendReceipt(r){
+  const c=r.client&&data.find(x=>x.name.toLowerCase()===r.client.toLowerCase());
+  window.open('https://wa.me/'+((c&&c.tel)||'')+'?text='+encodeURIComponent(receiptText(r)),'_blank');
+}
+function showReceipt(r){
+  sheet2('<h2>Vente enregistrée</h2>'+(r.ref?'<div class="sub" style="margin:-4px 0 10px">Reçu N° '+esc(r.ref)+' · non modifiable</div>':'')+'<div class="tile" style="box-shadow:none;background:var(--bg)"><div class="k">'+r.q+' × '+esc(r.nom)+'</div><div class="v">'+fmt(r.tot)+'</div>'+(r.reste>0?'<div class="sub">Payé '+fmt(r.pay)+' · reste <b>'+fmt(r.reste)+'</b> ajouté aux dettes de '+esc(r.client)+'</div>':'<div class="sub">Payé en totalité</div>')+'</div><div class="row" style="flex-direction:column"><button class="btn wa" id="rcw">'+ic('chat')+'Envoyer le reçu sur WhatsApp</button><button class="btn gh" id="c2">Terminer</button></div>');closeBtn();
+  $('rcw').onclick=()=>sendReceipt(r);
+}
+function openSale(){
+  const ps=shop.produits.filter(x=>x.stock>0);
+  if(!ps.length){alert(shop.produits.length?'Tous vos produits sont en rupture. Ajoutez du stock.':'Ajoutez d’abord un produit.');return}
+  sheet2('<h2>Nouvelle vente</h2><div class="pick"><div id="spi"></div><div class="info"><select id="sp" aria-label="Produit">'+ps.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.nom)+'</option>').join('')+'</select><div class="sub" id="sps" style="margin-top:4px"></div></div></div>'+
+    '<label for="sq">Quantité</label><div class="stepper"><button type="button" id="qm" aria-label="Moins">−</button><input id="sq" type="number" inputmode="numeric" min="1" value="1"><button type="button" id="qp" aria-label="Plus">+</button></div>'+
+    '<label for="spx">Prix unitaire (FCFA)</label><input id="spx" type="number" inputmode="numeric" min="1">'+
+    '<label for="spd">Montant payé (FCFA)</label><input id="spd" type="number" inputmode="numeric" min="0">'+
+    '<div class="calc" id="scalc"></div><div id="scl" hidden><label for="scn">Nom du client (pour le reste à payer)</label><input id="scn" list="names" autocomplete="off"></div>'+
+    '<div class="err" id="serr"></div><div class="row"><button class="btn gh" id="c2">Annuler</button><button class="btn" id="sok">Enregistrer la vente</button></div>');closeBtn();
+  let touched=false;
+  const pick=()=>shop.produits.find(x=>x.id===$('sp').value);
+  const qty=()=>parseInt($('sq').value,10)||0,px=()=>parseInt($('spx').value,10)||0;
+  const upd=()=>{
+    const t=qty()*px();
+    if(!touched)$('spd').value=t||'';
+    const pay=parseInt($('spd').value,10)||0,reste=t-pay;
+    $('scl').hidden=!(reste>0);
+    $('scalc').innerHTML=t?('Total : '+fmt(t)+(reste>0?'<small>Reste à payer : '+fmt(reste)+' · ajouté aux dettes du client</small>':reste<0?'<small>Le montant payé dépasse le total.</small>':'')):'Entrez la quantité et le prix.';
+  };
+  const onProd=()=>{const x=pick();if(!x)return;$('spi').innerHTML=pimg(x);$('sps').textContent=x.stock+' en stock · prix '+fmt(x.prix);$('spx').value=x.prix;touched=false;if(qty()>x.stock)$('sq').value=x.stock;upd()};
+  $('sp').onchange=onProd;
+  $('qm').onclick=()=>{$('sq').value=Math.max(1,qty()-1);upd()};
+  $('qp').onclick=()=>{const x=pick();$('sq').value=Math.min(x?x.stock:999,qty()+1);upd()};
+  $('sq').oninput=upd;$('spx').oninput=upd;$('spd').oninput=()=>{touched=true;upd()};
+  onProd();
+  $('sok').onclick=async()=>{
+    const x=pick(),q=qty(),p=px(),tot=q*p,pay=touched?(parseInt($('spd').value,10)||0):tot,reste=tot-pay,cl=$('scn').value.trim();
+    if(!x)return;
+    if(q<1){$('serr').textContent='Entrez une quantité d’au moins 1.';return}
+    if(q>x.stock){$('serr').textContent='Stock insuffisant : il en reste '+x.stock+'.';return}
+    if(p<1){$('serr').textContent='Entrez un prix supérieur à 0.';return}
+    if(pay<0||pay>tot){$('serr').textContent='Le montant payé doit être entre 0 et '+fmt(tot)+'.';return}
+    if(reste>0&&!cl){$('serr').textContent='Entrez le nom du client pour le reste à payer.';return}
+    if(!navigator.onLine){$('serr').textContent='Il faut internet pour enregistrer une vente.';return}
+    $('sok').disabled=true;
+    const r=await sb.rpc('enregistrer_vente',{p_produit:x.id,p_quantite:q,p_prix:p,p_paye:pay,p_client:reste>0?cl:null});
+    $('sok').disabled=false;
+    if(r.error){$('serr').textContent=shopMsg(r.error);return}
+    const rc={nom:x.nom,q,px:p,tot,pay,reste,client:reste>0?cl:'',d:new Date().toISOString(),ref:refOf(r.data)};
+    await refresh();
+    showReceipt(rc);
+  };
+}
+function openExpense(){
+  sheet2('<h2>Nouvelle dépense</h2><label for="xl">Libellé</label><input id="xl" maxlength="80" autocomplete="off" placeholder="Ex. transport, loyer, sacs"><label for="xm">Montant (FCFA)</label><input id="xm" type="number" inputmode="numeric" min="1"><div class="err" id="xerr"></div><div class="row"><button class="btn gh" id="c2">Annuler</button><button class="btn" id="xok">Enregistrer</button></div>');closeBtn();
+  $('xok').onclick=async()=>{
+    const libelle=$('xl').value.trim(),montant=parseInt($('xm').value,10);
+    if(!libelle){$('xerr').textContent='Entrez un libellé.';return}
+    if(!montant||montant<1){$('xerr').textContent='Entrez un montant supérieur à 0.';return}
+    if(!navigator.onLine){$('xerr').textContent='Il faut internet pour enregistrer une dépense.';return}
+    $('xok').disabled=true;
+    const r=await sb.from('depenses').insert({libelle,montant});
+    $('xok').disabled=false;
+    if(r.error){$('xerr').textContent=shopMsg(r.error);return}
+    close2();await loadShop();
+  };
+}
+function readImage(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const M=200,s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('image'))};
+    img.src=u;
+  });
+}
+function openProductForm(id){
+  const x=id?shop.produits.find(y=>y.id===id):null;
+  if(id&&!x)return;
+  let image=x&&x.image?x.image:'';
+  sheet2('<h2>'+(x?esc(x.nom):'Nouveau produit')+'</h2>'+(x?'<p class="sub" style="margin:0">En stock : '+x.stock+'</p>':'')+
+    '<div class="imgpick" style="margin-top:12px"><div id="ppv"></div><div class="btns"><button type="button" class="btn sec" id="ppb">'+ic('camera')+'Photo</button><button type="button" class="btn gh" id="ppr" hidden>Retirer</button></div></div>'+
+    '<label for="pn">Nom du produit</label><input id="pn" maxlength="60" autocomplete="off">'+
+    '<label for="pa">Prix d’achat (FCFA)</label><input id="pa" type="number" inputmode="numeric" min="0">'+
+    '<label for="pp">Prix de vente (FCFA)</label><input id="pp" type="number" inputmode="numeric" min="1">'+
+    '<div class="sub" id="pmarge" style="margin-top:6px"></div>'+
+    '<label for="ps">'+(x?'Ajouter au stock (facultatif)':'Quantité en stock')+'</label><input id="ps" type="number" inputmode="numeric" min="0" '+(x?'placeholder="Ex. 20"':'value="0"')+'>'+
+    '<label for="pt">Alerte quand il en reste (quantité)</label><input id="pt" type="number" inputmode="numeric" min="0" value="5">'+
+    '<div class="err" id="perr"></div><div class="row"><button class="btn gh" id="c2">Annuler</button><button class="btn" id="pok">Enregistrer</button></div>'+(x?'<div class="row" style="margin-top:0"><button class="btn x" id="pdel">Supprimer ce produit</button></div>':''));closeBtn();
+  const file=document.createElement('input');file.type='file';file.accept='image/*';
+  const showImg=()=>{$('ppv').innerHTML=pimg({image});$('ppr').hidden=!image;$('ppb').lastChild.textContent=image?' Changer':' Photo'};
+  const marge=()=>{const a=parseInt($('pa').value,10)||0,p=parseInt($('pp').value,10)||0;$('pmarge').textContent=p>0?'Marge : '+fmt(p-a)+' par unité':''};
+  if(x){$('pn').value=x.nom;$('pa').value=x.prix_achat||0;$('pp').value=x.prix;$('pt').value=x.seuil}
+  showImg();marge();$('pa').oninput=marge;$('pp').oninput=marge;
+  $('ppb').onclick=()=>file.click();
+  $('ppr').onclick=()=>{image='';showImg()};
+  file.onchange=async()=>{const f=file.files&&file.files[0];if(!f)return;try{image=await readImage(f);showImg();$('perr').textContent=''}catch(e){$('perr').textContent='Photo illisible. Essayez une autre image.'}};
+  $('pok').onclick=async()=>{
+    const nom=$('pn').value.trim(),pa=parseInt($('pa').value,10),prix=parseInt($('pp').value,10),seuil=parseInt($('pt').value,10);
+    const add=$('ps').value.trim()===''?0:parseInt($('ps').value,10);
+    if(!nom){$('perr').textContent='Entrez le nom du produit.';return}
+    if(!(pa>=0)){$('perr').textContent='Entrez le prix d’achat (0 si inconnu).';return}
+    if(!prix||prix<1){$('perr').textContent='Entrez un prix de vente supérieur à 0.';return}
+    if(!(add>=0)){$('perr').textContent='La quantité doit être 0 ou plus.';return}
+    if(!(seuil>=0)){$('perr').textContent='Entrez une quantité d’alerte (0 ou plus).';return}
+    if(shop.produits.some(y=>y.id!==id&&y.nom.trim().toLowerCase()===nom.toLowerCase())){$('perr').textContent='Ce produit existe déjà.';return}
+    if(!navigator.onLine){$('perr').textContent='Il faut internet pour enregistrer un produit.';return}
+    $('pok').disabled=true;
+    let err=null;
+    if(!x){
+      const r=await sb.from('produits').insert({nom,prix,prix_achat:pa,stock:add,seuil,image:image||null});err=r.error;
+    }else{
+      const r=await sb.from('produits').update({nom,prix,prix_achat:pa,seuil,image:image||null}).eq('id',id).select('id');
+      if(r.error||!r.data||!r.data.length)err=r.error||{message:'x'};
+      if(!err&&add>0){const q=await sb.rpc('reapprovisionner',{p_produit:id,p_ajout:add});if(q.error)err=q.error}
+    }
+    $('pok').disabled=false;
+    if(err){$('perr').textContent=shopMsg(err);return}
+    close2();await loadShop();
+  };
+  const del=$('pdel');
+  if(del)del.onclick=async()=>{
+    if(!navigator.onLine){$('perr').textContent='Il faut internet pour supprimer un produit.';return}
+    if(!confirm('Supprimer '+x.nom+' ? L’historique des ventes est conservé.'))return;
+    const r=await sb.from('produits').delete().eq('id',id).select('id');
+    if(r.error||!r.data||!r.data.length){$('perr').textContent='Suppression impossible.';return}
+    close2();await loadShop();
+  };
+}
+
+// ===== Parrainage =====
+async function loadRef(){
+  if(!navigator.onLine||!vaultKey||!me)return;
+  try{
+    let code=refd.code||prof.code_parrain||'';
+    if(!code){const r=await sb.rpc('mon_code_parrain');if(!r.error&&r.data)code=r.data}
+    const rows=await sb.from('parrainages').select('id,created_at,filleul_label,commission,paye,paye_le').order('created_at',{ascending:false});
+    if(rows.error){refErr=true;if(code)refd.code=code;render();return}
+    refErr=false;refd={code,rows:rows.data};prof.code_parrain=code||prof.code_parrain;
+  }catch(e){refErr=true;render();return}
+  try{await saveAll()}catch(e){}
+  render();
+}
+function renderRef(m){
+  $('q').hidden=true;setFab('',null);
+  $('title').textContent='Parrainage';
+  const rows=refd.rows||[],tot=sum(rows,r=>r.commission),due=sum(rows.filter(r=>!r.paye),r=>r.commission),paid=tot-due;
+  $('lbl').textContent='Gains de parrainage';$('total').textContent=fmt(tot);
+  const code=refd.code||prof.code_parrain||'';
+  let h='<div class="code"><div class="sub">Votre code parrain</div><div class="big" id="rcode">'+(code?esc(code):'…')+'</div><div class="sub">Gagnez '+fmt(COMM)+' (5 %) pour chaque ami qui passe Premium avec votre code.</div></div>'+
+    '<div class="row"><button class="btn sec" id="rcopy"'+(code?'':' disabled')+'>'+ic('copy')+'Copier</button><button class="btn wa" id="rshare"'+(code?'':' disabled')+'>'+ic('chat')+'Partager</button></div><div class="err" id="rerr" style="text-align:center">'+(refErr?'Impossible de charger le parrainage. Vérifiez votre connexion.':(!code&&!navigator.onLine?'Connectez-vous à internet pour obtenir votre code.':''))+'</div>'+
+    '<div class="tiles"><div class="tile"><div class="k">Filleuls</div><div class="v">'+rows.length+'</div></div><div class="tile"><div class="k">À recevoir</div><div class="v r">'+fmt(due)+'</div></div><div class="tile wide"><div><div class="k">Déjà payé</div><div class="v g">'+fmt(paid)+'</div></div><div class="sub">Total gagné : '+fmt(tot)+'</div></div></div>'+
+    '<div class="h3">Historique</div>'+
+    (rows.length?rows.map(r=>'<div class="op"><div><b class="p">+ '+fmt(r.commission)+'</b><div class="sub">Filleul '+esc(r.filleul_label)+' · '+dateFr(r.created_at)+'</div></div>'+(r.paye?'<span class="badge ok">Payé le '+dateFr(r.paye_le)+'</span>':'<span class="badge">À payer</span>')+'</div>').join(''):'<div class="empty"><b>Aucun filleul pour le moment</b>Partagez votre code : chaque Premium activé avec votre code s’ajoute ici.</div>')+
+    '<div class="sub" style="margin-top:14px">Les commissions sont réglées par KOMAM (Orange Money, Moov Money ou Wave). Une fois payée, elle passe en « Payé ».</div>';
+  m.innerHTML=h;
+  const cp=$('rcopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(code);$('rerr').textContent='Code copié.'}catch(e){$('rerr').textContent='Copie impossible. Notez le code à la main.'}};
+  const sh=$('rshare');if(sh)sh.onclick=()=>{
+    const txt='Rejoins KOMAM : l’appli pour suivre tes dettes et gérer ta boutique. Quand tu passes Premium, utilise mon code parrain '+code+'.\n'+location.origin+location.pathname;
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  };
+}
+
+// ===== Paramètres et administration =====
+$('set').onclick=()=>{
+  sheet2('<h2>Paramètres</h2><label for="st">Thème</label><select id="st"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select><label for="sn">Nom de ma boutique (sur les reçus)</label><input id="sn" maxlength="40" autocomplete="off" placeholder="Ma boutique"><div class="h3">Compte</div><button class="btn sec" id="mprof" type="button">Mon profil</button><div class="err" id="se"></div><div class="row"><button class="btn sec" id="csv">Exporter (CSV)</button><button class="btn sec" id="imp">Importer</button></div><div class="row" style="margin-top:0"><button class="btn gh" id="ex">Copier mes données</button><button class="btn x" id="rs">Tout effacer</button></div>'+(prof.est_admin?'<div class="row" style="margin-top:0"><button class="btn gh" id="adm">'+ic('key')+'Administration</button></div>':'')+'<div class="row"><button class="btn gh" id="c2">Annuler</button><button class="btn" id="ok">Enregistrer</button></div>');closeBtn();
+  $('st').value=prefs.theme;$('sn').value=prefs.shop||'';
+  $('csv').onclick=async()=>{try{$('se').textContent=await exportCsv()}catch(e){$('se').textContent=e&&e.name==='AbortError'?'':'Export impossible sur cet appareil.'}};
+  $('imp').onclick=()=>{
+    const i=document.createElement('input');i.type='file';i.accept='.json,application/json,text/plain';
+    i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;
+      try{const n=await importBackup(f);render();refresh();$('se').textContent=n?n+' opération(s) importée(s).':'Rien de nouveau à importer.'}
+      catch(e){$('se').textContent=e&&e.message?e.message:'Import impossible.'}};
+    i.click();
+  };
+  $('ex').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(data));$('se').textContent='Données copiées.'}catch(e){$('se').textContent='Copie impossible sur cet appareil.'}};
+  $('rs').onclick=async()=>{if(!navigator.onLine||queue.length){$('se').textContent='Il faut internet et des données synchronisées.';return}if(confirm('Effacer tous les clients et dettes ?')){const r=await sb.from('clients').delete().not('id','is',null);if(r.error){$('se').textContent='Suppression impossible.';return}data=[];cur=null;await saveAll();render();close2()}};
+  const ad=$('adm');if(ad)ad.onclick=openAdmin;
+  $('mprof').onclick=openProfile;
+  $('ok').onclick=()=>{
+    prefs.theme=$('st').value;prefs.shop=$('sn').value.trim();
+    savePrefs();applyPrefs();render();close2();
+  };
+};
+function openProfile(){
+  const acc=prefs.acct||'',isMail=acc.includes('@');
+  const act=premium?(prof.premium_until?'Premium jusqu’au '+dateFr(prof.premium_until):'Premium à vie'):'Plan gratuit';
+  sheet2('<h2>Mon profil</h2><div class="tile" style="box-shadow:none;background:var(--bg)"><div class="k">'+(isMail?'Email enregistré':'Numéro enregistré')+'</div><div class="v" style="font-size:22px;word-break:break-all">'+esc(acc||'—')+'</div><div class="sub">'+esc(act)+'</div></div>'+
+    '<div class="h3">Sécurité</div><button class="btn sec" id="cpin" type="button" style="width:100%">Changer mon code PIN</button><div class="row"><button class="btn gh" id="c2">Fermer</button></div>');closeBtn();
+  $('cpin').onclick=openChangePin;
+}
+function openChangePin(){
+  sheet2('<h2>Changer mon code PIN</h2><label for="po">Ancien code PIN</label><input id="po" type="password" autocomplete="current-password" maxlength="32"><label for="pn">Nouveau code PIN (6 à 32 caractères)</label><input id="pn" type="password" autocomplete="new-password" maxlength="32"><label for="pc">Confirmer le nouveau code</label><input id="pc" type="password" autocomplete="new-password" maxlength="32"><div class="err" id="pe"></div><div class="row"><button class="btn gh" id="c2">Annuler</button><button class="btn" id="pok">Enregistrer</button></div>');closeBtn();
+  $('pok').onclick=async()=>{
+    const o=$('po').value,n=$('pn').value,c=$('pc').value,e=$('pe');e.style.color='';
+    if(!navigator.onLine){e.textContent='Il faut internet pour changer le code.';return}
+    if(n.length<6||n.length>32){e.textContent='Le code doit avoir entre 6 et 32 caractères.';return}
+    if(/^(.)\1+$/.test(n)||['123456','1234567','12345678','654321','012345','123123','112233','121212','password','motdepasse'].includes(n.toLowerCase())){e.textContent='Code trop simple. Choisissez-en un moins facile à deviner.';return}
+    if(n!==c){e.textContent='Les deux nouveaux codes sont différents.';return}
+    if(n===o){e.textContent='Le nouveau code doit être différent de l’ancien.';return}
+    $('pok').disabled=true;
+    try{
+      await decryptVault(o,JSON.parse(localStorage.getItem('vault:'+me.id)||'{}'));
+    }catch(x){e.textContent='Ancien code incorrect.';$('pok').disabled=false;return}
+    try{
+      const r=await sb.auth.updateUser({password:n});
+      if(r.error)throw r.error;
+      await encryptVault(n,{data,queue,premium,prof,shop,refd});
+      e.style.color='var(--ok)';e.textContent='Code PIN modifié. Utilisez-le à la prochaine connexion.';
+      $('po').value=$('pn').value=$('pc').value='';
+    }catch(x){e.textContent='Changement impossible : '+((x&&x.message)||'réessayez.')}
+    $('pok').disabled=false;
+  };
+}
+const ADMIN_ERR={ADMIN_REQUIS:'Accès réservé à l’administrateur.',COMPTE_INTROUVABLE:'Aucun compte avec cet identifiant.',INTROUVABLE:'Commission introuvable ou déjà payée.'};
+const adminMsg=e=>{const m=(e&&e.message)||'';for(const k in ADMIN_ERR)if(m.includes(k))return ADMIN_ERR[k];return 'Opération impossible. Vérifiez votre connexion.'};
+async function openAdmin(){
+  sheet2('<h2>Administration</h2><div class="h3" style="margin-top:6px">Activer un Premium (12 mois)</div><label for="ac">Compte du client (numéro ou email)</label><input id="ac" autocomplete="off" placeholder="Ex. 70123456"><label for="ap">Code parrain (facultatif)</label><input id="ap" autocomplete="off" autocapitalize="characters" placeholder="Ex. KM-7H4K2P"><div class="err" id="aerr"></div><div class="row"><button class="btn" id="aok">Activer le Premium</button></div><div class="h3">Retirer un Premium (erreur)</div><label for="rvc">Compte du client (numéro ou email)</label><input id="rvc" autocomplete="off" placeholder="Ex. 70123456"><div class="err" id="rve"></div><div class="row"><button class="btn x" id="rvb">Retirer le Premium</button></div><div class="h3">Commissions à payer</div><div id="alist"><div class="sub">Chargement…</div></div><div class="row"><button class="btn gh" id="c2">Fermer</button></div>');closeBtn();
+  $('aok').onclick=async()=>{
+    const compte=$('ac').value.trim();
+    if(!compte){$('aerr').textContent='Entrez le compte du client.';return}
+    if(!navigator.onLine){$('aerr').textContent='Il faut internet.';return}
+    if(!confirm('Activer 12 mois de Premium pour '+compte+' ? (Si le compte est déjà Premium, 12 mois s’ajoutent.)'))return;
+    $('aok').disabled=true;
+    const r=await sb.rpc('admin_activer_premium',{p_compte:compte,p_code:$('ap').value.trim()||null});
+    $('aok').disabled=false;
+    if(r.error){$('aerr').style.color='';$('aerr').textContent=adminMsg(r.error);return}
+    const d=r.data||{};
+    $('aerr').style.color='var(--ok)';
+    $('aerr').textContent=(d.a_vie?'Ce compte est déjà Premium à vie.':'Premium activé jusqu’au '+dateFr(d.premium_jusqua)+'.')+(d.parrainage_enregistre?' Parrainage enregistré : +'+fmt(COMM)+' pour le parrain.':($('ap').value.trim()?' Parrainage non enregistré (code inconnu, même compte ou déjà parrainé).':''));
+    $('ac').value='';$('ap').value='';loadAdminList();
+  };
+  $('rvb').onclick=async()=>{
+    const compte=$('rvc').value.trim(),e=$('rve');e.style.color='';
+    if(!compte){e.textContent='Entrez le compte du client.';return}
+    if(!navigator.onLine){e.textContent='Il faut internet.';return}
+    if(!confirm('Retirer le Premium de '+compte+' ? Le compte repassera au plan gratuit.'))return;
+    $('rvb').disabled=true;
+    const r=await sb.rpc('admin_retirer_premium',{p_compte:compte});
+    $('rvb').disabled=false;
+    if(r.error){e.textContent=adminMsg(r.error);return}
+    e.style.color='var(--ok)';e.textContent='Premium retiré : le compte est repassé au plan gratuit.';$('rvc').value='';
+  };
+  loadAdminList();
+}
+async function loadAdminList(){
+  const box=$('alist');if(!box)return;
+  const r=await sb.rpc('admin_commissions');
+  if(r.error){box.innerHTML='<div class="err">'+esc(adminMsg(r.error))+'</div>';return}
+  const rows=r.data||[];
+  if(!rows.length){box.innerHTML='<div class="sub">Aucune commission à payer.</div>';return}
+  box.innerHTML='<div class="note"><b>'+fmt(sum(rows,x=>x.commission))+'</b> à payer au total</div>'+rows.map(x=>'<div class="op"><div><b>'+esc(x.parrain_compte)+'</b><div class="sub">'+fmt(x.commission)+' · filleul '+esc(x.filleul_label)+' · '+dateFr(x.created_at)+'</div></div><button class="btn sec" style="min-height:42px;padding:8px 14px" data-pay="'+esc(x.id)+'">Marquer payé</button></div>').join('');
+  box.querySelectorAll('[data-pay]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('Confirmer que cette commission a été payée ?'))return;
+    b.disabled=true;
+    const q=await sb.rpc('admin_marquer_paye',{p_id:b.dataset.pay});
+    if(q.error){b.disabled=false;alert(adminMsg(q.error));return}
+    loadAdminList();
+  });
+}
+
+// ===== Connexion et coffre local =====
+let reg=false,lockMode='account';
+const normId=v=>v.trim().toLowerCase().replace(/\s/g,'');
+const toEmail=id=>id.includes('@')?id:id.replace(/\D/g,'')+'@phone.komam.app';
+function showLock(r,mode='account',user=null){
+  reg=!!r;lockMode=mode;unlockUser=user||unlockUser;
+  $('lock').hidden=false;$('lt').textContent=prefs.name;
+  const unlocking=mode==='unlock';
+  $('lsub').textContent=unlocking?'Entrez votre code secret pour déverrouiller vos données':(reg?'Créez votre compte':'Connectez-vous à votre compte');
+  $('li').value='';$('li').readOnly=false;
+  $('lp').value='';$('lp2').value='';$('le').textContent='';
+  $('lp2').hidden=!reg;$('lh').hidden=!reg;
+  $('lgo').textContent=unlocking?'Déverrouiller':(reg?'Créer mon compte':'Se connecter');
+  $('ltg').textContent=unlocking?'Changer de compte':(reg?'J’ai déjà un compte':'Créer un compte');
+}
+const IDLE_MS=5*60*1000;
+function kpinSave(pin){try{sessionStorage.setItem('kpin',JSON.stringify({p:pin,u:me&&me.id,t:Date.now()}))}catch(e){}}
+function kpinTouch(){try{const r=sessionStorage.getItem('kpin');if(!r)return;const o=JSON.parse(r);o.t=Date.now();sessionStorage.setItem('kpin',JSON.stringify(o))}catch(e){}}
+function kpinGet(uid){try{const o=JSON.parse(sessionStorage.getItem('kpin')||'null');if(o&&o.u===uid&&Date.now()-o.t<IDLE_MS)return o.p}catch(e){}try{sessionStorage.removeItem('kpin')}catch(e){}return null}
+function lockNow(){try{sessionStorage.removeItem('kpin')}catch(e){}if(me&&vaultKey)showLock(false,'unlock',me)}
+function idleCheck(){
+  if(!me||!vaultKey||!$('lock').hidden)return;
+  let o=null;try{o=JSON.parse(sessionStorage.getItem('kpin')||'null')}catch(e){}
+  if(o&&Date.now()-o.t>=IDLE_MS)lockNow();
+}
+let lastAct=0;
+['pointerdown','keydown','touchstart','scroll'].forEach(ev=>addEventListener(ev,()=>{const n=Date.now();if(n-lastAct>10000){lastAct=n;kpinTouch()}},{passive:true,capture:true}));
+setInterval(idleCheck,30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)kpinTouch();else idleCheck()});
+async function activateUser(u,pin,online){
+  me=u;unlockUser=u;prefs.acct=(u.email||'').replace('@phone.komam.app','');
+  try{localStorage.setItem('lastUser',JSON.stringify({id:u.id,email:u.email}))}catch(e){}
+  const raw=localStorage.getItem('vault:'+u.id);
+  if(raw){
+    const payload=await decryptVault(pin,JSON.parse(raw));
+    data=Array.isArray(payload.data)?payload.data:[];queue=Array.isArray(payload.queue)?payload.queue:[];
+    prof=payload.prof&&typeof payload.prof==='object'?payload.prof:{premium:!!payload.premium};
+    premium=computePremium();
+    const s=payload.shop;shop=s&&Array.isArray(s.produits)&&Array.isArray(s.ventes)?{produits:s.produits,ventes:s.ventes,depenses:Array.isArray(s.depenses)?s.depenses:[]}:{produits:[],ventes:[],depenses:[]};
+    refd=payload.refd&&Array.isArray(payload.refd.rows)?payload.refd:{code:'',rows:[]};
+  }else{
+    if(!online)throw new Error('Première activation nécessaire : connectez-vous à Internet une fois pour protéger les données existantes.');
+    // Migration des anciennes données locales en clair, sans les effacer avant vérification du coffre.
+    data=jget('cache',[]);queue=jget('queue',[]);prof={premium:jget('prem',false)};premium=computePremium();
+    shop={produits:[],ventes:[],depenses:[]};refd={code:'',rows:[]};
+    await encryptVault(pin,{data,queue,premium,prof,shop,refd});
+    localStorage.removeItem(K('cache'));localStorage.removeItem(K('queue'));localStorage.removeItem(K('prem'));
+  }
+  $('lock').hidden=true;kpinSave(pin);render();await refresh();
+}
+$('lgo').onclick=async()=>{
+  const id=normId($('li').value),pin=$('lp').value;
+  if(lockMode==='unlock'&&id&&toEmail(id)!==(unlockUser?.email||'')){$('le').textContent='Pour utiliser un autre compte, touchez « Changer de compte ».';return}
+  if(pin.length<6||pin.length>32){$('le').textContent='Le code secret doit avoir entre 6 et 32 caractères.';return}
+  if(reg&&(/^(.)\1+$/.test(pin)||['123456','1234567','12345678','654321','012345','123123','112233','121212','password','motdepasse'].includes(pin.toLowerCase()))){$('le').textContent='Code trop simple. Choisissez-en un moins facile à deviner.';return}
+  if(lockMode==='account'&&!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)||/^\+?\d{8,15}$/.test(id))){$('le').textContent='Entrez un email ou un numéro valide.';return}
+  if(reg&&$('lp2').value!==pin){$('le').textContent='Les deux codes secrets sont différents.';return}
+  $('lgo').disabled=true;$('le').textContent='';
+  try{
+    const email=toEmail(lockMode==='unlock'?(unlockUser?.email||id):id);
+    let user=null,online=navigator.onLine;
+    if(lockMode==='unlock'&&!online){
+      if(!unlockUser)throw new Error('Compte local introuvable. Connectez-vous à Internet.');
+      user=unlockUser;
+      await activateUser(user,pin,false);
+    }else{
+      let r;
+      try{r=reg?await sb.auth.signUp({email,password:pin}):await sb.auth.signInWithPassword({email,password:pin})}
+      catch(netErr){
+        if(lockMode==='unlock'&&localStorage.getItem('vault:'+(unlockUser?.id||''))&&/fetch|network|timeout|load failed/i.test(String(netErr))){await activateUser(unlockUser,pin,false);return}
+        throw netErr;
+      }
+      if(r.error){
+        const m=r.error.message||'';
+        if(lockMode==='unlock'&&localStorage.getItem('vault:'+(unlockUser?.id||''))&&/fetch|network|timeout|offline/i.test(m)){await activateUser(unlockUser,pin,false);return}
+        throw new Error(/already|registered/i.test(m)?'Ce compte existe déjà. Connectez-vous.':/invalid login/i.test(m)?'Identifiant ou code secret incorrect.':m)
+      }
+      if(!r.data.session)throw new Error('Compte créé. Confirmez votre email, puis connectez-vous.');
+      user=r.data.session.user;
+      await activateUser(user,pin,true);
+    }
+  }catch(e){
+    const msg=e&&e.message?e.message:String(e);
+    $('le').textContent=/OperationError|decrypt|authenticate/i.test(msg)?'Code secret incorrect ou coffre local illisible. Vérifiez votre code secret.':msg;
+  }finally{$('lgo').disabled=false}
+};
+$('lpriv').onclick=()=>{$('priv').hidden=false;$('priv').scrollTop=0};
+$('pclose').onclick=()=>{$('priv').hidden=true};
+$('ltg').onclick=()=>{
+  if(lockMode==='unlock'){unlockUser=null;showLock(false,'account');return}
+  showLock(!reg,'account');
+};
+$('out').onclick=async()=>{if(queue.length&&!navigator.onLine){alert('Des données ne sont pas encore synchronisées. Reconnectez-vous à internet avant de vous déconnecter.');return}if(confirm('Se déconnecter ?')){await sb.auth.signOut();try{localStorage.removeItem('lastUser');sessionStorage.removeItem('kpin')}catch(e){}me=null;vaultKey=null;unlockUser=null;queue=[];premium=false;prof={};data=[];shop={produits:[],ventes:[],depenses:[]};refd={code:'',rows:[]};view='debts';shopTab='home';shopErr=false;refErr=false;cur=null;render();close();close2();showLock(false,'account')}};
+applyPrefs();
+(async()=>{let u=null;try{const {data:s}=await sb.auth.getSession();u=s.session&&s.session.user}catch(e){}
+  if(!u){try{u=JSON.parse(localStorage.getItem('lastUser'))}catch(e){}}
+  if(u){unlockUser=u;const kp=kpinGet(u.id);if(kp){try{await activateUser(u,kp,false);return}catch(e){}}showLock(false,'unlock',u)}else showLock(false,'account')})();
+render();
+addEventListener('online',()=>{if(me&&vaultKey)refresh()});
+addEventListener('offline',()=>render());
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
