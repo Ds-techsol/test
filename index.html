@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KOMAM</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#EA5B0C"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#EA5B0C"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
   --o50:#FFF5EC;--o100:#FFE6D1;--o200:#FFCBA3;--o400:#FF8F3D;--o500:#FF7A1A;--o600:#EA5B0C;--o700:#C2470A;--o900:#4A1D06;
@@ -231,7 +231,7 @@ main{padding:14px 14px calc(168px + env(safe-area-inset-bottom,0px))}
 .ln img{width:40px;height:40px;border-radius:10px}
 .lh{position:relative;overflow:hidden;max-width:560px;margin:0 auto;padding:26px 20px 10px}
 .lh>*:not(.fl){position:relative;z-index:1}
-.fl i{position:absolute;font-style:normal;font-size:26px;opacity:.3;animation:lfl 6s ease-in-out infinite}
+.fl i{position:absolute;font-style:normal;font-size:26px;color:#EA5B0C;opacity:.35;animation:lfl 6s ease-in-out infinite}
 .fl i:nth-child(1){left:6%;top:6%}.fl i:nth-child(2){right:8%;top:14%;animation-delay:-1s}.fl i:nth-child(3){left:10%;top:40%;animation-delay:-2s}
 .fl i:nth-child(4){right:6%;top:44%;animation-delay:-3s}.fl i:nth-child(5){left:4%;top:70%;animation-delay:-4s}.fl i:nth-child(6){right:10%;top:72%;font-size:15px;font-weight:800;color:#b4470a;animation-delay:-5s}
 @keyframes lfl{50%{transform:translateY(-14px) rotate(8deg)}}
@@ -240,10 +240,11 @@ main{padding:14px 14px calc(168px + env(safe-area-inset-bottom,0px))}
 #land mark{background:linear-gradient(transparent 60%,#ffc08f 60%);color:inherit}
 .lsub{font-size:17px;line-height:1.5;color:#5b4636}
 .la{display:block;box-sizing:border-box;width:100%;margin-top:12px;padding:16px;border:0;border-radius:40px;background:#EA5B0C;color:#fff;font:700 17px inherit;font-family:inherit;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px #ea5b0c44;animation:lpu 2.6s ease-in-out infinite}
+.la{display:flex;align-items:center;justify-content:center;gap:8px}.la svg{flex:none}
 .la.g{background:#16a34a;box-shadow:0 8px 20px #16a34a44;animation:none}
 @keyframes lpu{50%{transform:scale(1.025)}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
-.chips span{background:#fff;border-radius:20px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px #0001}
+.chips span{display:inline-flex;align-items:center;gap:6px;color:#b4470a;font-weight:600;background:#fff;border-radius:20px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px #0001}
 .mock{margin:18px auto;max-width:300px;background:#EA5B0C;color:#fff;border-radius:28px;padding:18px;text-align:left;box-shadow:0 16px 40px #ea5b0c55;transform:rotate(-2deg)}
 .mock small{opacity:.85}.mock b{display:block;font-size:28px;margin:4px 0 12px}
 .mock div{display:flex;align-items:center;gap:10px;background:#fff;color:#2b1608;border-radius:16px;padding:10px;margin-top:8px}
@@ -253,53 +254,28 @@ main{padding:14px 14px calc(168px + env(safe-area-inset-bottom,0px))}
 .sec h2{font-size:26px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lc{background:#fff;border-radius:22px;padding:16px 12px;box-shadow:0 4px 14px #0001}
-.lc b{font-size:16px}.lc h3{margin:6px 0 4px;font-size:18px}.lc p{margin:0;font-size:14px;color:#5b4636;line-height:1.4}
+.ic{display:grid!important;place-items:center;width:54px;height:54px;margin:0 auto 8px;border-radius:17px;background:linear-gradient(135deg,#FF9A4D,#EA5B0C);color:#fff;box-shadow:0 8px 18px #ea5b0c44}
+.lc b{font-size:30px}.lc h3{margin:6px 0 4px;font-size:18px}.lc p{margin:0;font-size:14px;color:#5b4636;line-height:1.4}
 .steps{display:grid;gap:12px}.steps div{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px;text-align:left}
 .steps span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#EA5B0C;color:#fff;font-weight:800}.steps p{margin:0}
 .price{background:#fff;border-radius:22px;padding:18px;line-height:1.7}
 details{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;text-align:left}summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;color:#5b4636}
 .cta{background:linear-gradient(160deg,#FFD9BD,#FFF7F0);border-radius:28px;margin:10px auto}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.mbtn{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:14px;background:#FFE3CC;color:#b4470a;cursor:pointer}
+#ldr{position:fixed;inset:0;z-index:25}#ldr[hidden]{display:none}.dbg{position:absolute;inset:0;background:#0007}
+.dp{position:absolute;top:0;right:0;bottom:0;width:min(86%,340px);background:#fff;padding:16px;overflow:auto;text-align:left;animation:lsl .25s}
+@keyframes lsl{from{transform:translateX(100%)}}
+.dh{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:6px}.dh button{border:0;background:#FFE3CC;color:#b4470a;width:40px;height:40px;border-radius:12px;font-size:18px}
+.dt{margin:14px 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b4470a}
+.mi{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px;border:0;background:none;border-radius:12px;font:inherit;color:#2b1608;text-decoration:none;text-align:left;cursor:pointer}.mi:active{background:#FFF1E5}.mi svg{color:#EA5B0C}
+.sb{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;margin:6px;border-radius:40px;background:#fff;color:#111!important;font-weight:700;text-decoration:none;box-shadow:0 4px 14px #0006}.sb svg{width:36px;height:36px}
 .lbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fffc;backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s}
 .lbar.on{transform:none}.lbar .la{margin:0;padding:13px;animation:none}
 #land footer{background:#111;color:#bbb;margin-top:24px;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px))}
 #land footer a{color:#fff}
 #lpv{background:none;border:0;color:#bbb;text-decoration:underline;font:inherit;cursor:pointer}
-
-.li{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
-.li.w{margin-right:8px;vertical-align:-5px}
-.lmb{margin-left:auto;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#FFE9D6;color:#C2470A;cursor:pointer}
-.lmb .li{width:26px;height:26px;stroke-width:2.3}
-.fl i .li{width:30px;height:30px;stroke-width:1.6}
-.fl i{color:#EA5B0C}
-.chips span{display:inline-flex;align-items:center;gap:7px}.chips .li{width:18px;height:18px;color:#EA5B0C}
-.lc b.ic{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:16px;background:linear-gradient(145deg,#FF8F3D,#EA5B0C);color:#fff;box-shadow:0 6px 14px #ea5b0c44}
-.lc b.ic .li{width:26px;height:26px}
-.price .pl{display:flex;align-items:center;gap:10px;justify-content:center;margin:4px 0}.price .pl .li{color:#EA5B0C;width:22px;height:22px}
-.la .li{width:20px;height:20px}
-.lso{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
-.lso a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:16px;background:#fff;color:#111;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 4px 14px #0006}
-.lso a svg{width:34px;height:34px;flex:none;stroke:none;fill:none}
-#land footer .lso a{color:#111}#land footer .lwa{color:#fff}
-.lso h4{grid-column:1/-1;margin:0;color:#fff;font-size:18px}
-.lwa{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;margin:6px 0}
-.lwa svg{width:28px;height:28px;stroke:none}
-.ldrbg{position:fixed;inset:0;z-index:40;background:#0008;backdrop-filter:blur(2px)}
-.ldrbg[hidden],.ldr[hidden]{display:none}
-.ldr{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(330px,86vw);background:#fff;color:#2b1608;text-align:left;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:-10px 0 40px #0005;animation:ldrin .25s ease-out}
-@keyframes ldrin{from{transform:translateX(100%)}}
-.ldrh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.ldrh b{font-size:22px}
-.ldrh button{width:44px;height:44px;border:0;border-radius:50%;background:#FFE9D6;color:#C2470A;display:grid;place-items:center;cursor:pointer}
-.ldrcta{width:100%;display:flex;align-items:center;justify-content:center;border:0;border-radius:30px;background:#EA5B0C;color:#fff;font:700 16px inherit;font-family:inherit;padding:14px;margin-bottom:6px;cursor:pointer}
-.ldrt{margin:16px 4px 6px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9a6a4c}
-.ldr>button:not(.ldrcta),.ldr>a{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:13px 10px;border:0;border-radius:14px;background:none;color:#2b1608;font:600 16.5px inherit;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
-.ldr>button:not(.ldrcta):active,.ldr>a:active{background:#FFF1E4}
-.ldr>button:not(.ldrcta)>.li:first-child,.ldr>a>.li:first-child{color:#EA5B0C;width:24px;height:24px}
-.ldr>button span,.ldr>a span{flex:1}.ldr .li.c{width:18px;height:18px;color:#c9a88f}
-#ldrsoc{display:grid;gap:8px}
-#ldrsoc a{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:14px;color:#2b1608;text-decoration:none;font-weight:700;font-size:16px;background:#FFF7F0}
-#ldrsoc svg{width:30px;height:30px;flex:none;stroke:none}
-@media (prefers-reduced-motion:reduce){.fl i,.la{animation:none}.ldr{animation:none}.rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.fl i,.la{animation:none}.rv{opacity:1;transform:none;transition:none}}
 #ov2{z-index:30}
 </style>
 </head>
@@ -395,61 +371,30 @@ details{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;text-
 <div id="pub" hidden></div>
 
 <div id="land" hidden>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="l-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
-<symbol id="l-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
-<symbol id="l-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
-<symbol id="l-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
-<symbol id="l-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-<symbol id="l-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></symbol>
-<symbol id="l-gift" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol>
-<symbol id="l-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
-<symbol id="l-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
-<symbol id="l-box" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
-<symbol id="l-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
-<symbol id="l-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
-<symbol id="l-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
-<symbol id="l-wifioff" viewBox="0 0 24 24"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
-<symbol id="l-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
-<symbol id="l-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
-<symbol id="l-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
-<symbol id="l-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></symbol>
-<symbol id="l-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
-<symbol id="l-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
-<symbol id="l-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
-<symbol id="l-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
-<symbol id="l-chev" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
-<symbol id="b-yt" viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z" stroke="none"/><path fill="#fff" stroke="none" d="M9.6 15.6V8.4l6.2 3.6z"/></symbol>
-<path id="b-ttp" stroke="none" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-<symbol id="b-tt" viewBox="0 0 24 24"><g stroke="none"><use href="#b-ttp" fill="#25F4EE" transform="translate(-.7 -.7)"/><use href="#b-ttp" fill="#FE2C55" transform="translate(.7 .7)"/><use href="#b-ttp" fill="#000"/></g></symbol>
-<symbol id="b-fb" viewBox="0 0 24 24"><path fill="#1877F2" stroke="none" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
-<symbol id="b-wa" viewBox="0 0 24 24"><path fill="#25D366" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
-</defs></svg>
-
-<div class="ln"><img src="logo.png" alt=""><b>KOMAM</b><button type="button" id="lmenu" class="lmb" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="ldr"><svg class="li" aria-hidden="true"><use href="#l-menu"/></svg></button></div>
+<div class="ln"><img src="logo.png" alt=""><b>KOMAM</b><button type="button" class="mbtn" id="lmenu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <section class="lh">
-<div class="fl" aria-hidden="true"><i><svg class="li" aria-hidden="true"><use href="#l-wallet"/></svg></i><i><svg class="li" aria-hidden="true"><use href="#l-box"/></svg></i><i><svg class="li" aria-hidden="true"><use href="#l-bag"/></svg></i><i><svg class="li" aria-hidden="true"><use href="#l-phone"/></svg></i><i><svg class="li" aria-hidden="true"><use href="#l-cart"/></svg></i><i>FCFA</i></div>
+<div class="fl" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8.5h6M9 12h5M9.8 8.5v8"/></svg></i><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/></svg></i><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4.5h4V20"/></svg></i><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5H5l2.4 11.2h10.8l2-8H6.2"/></svg></i><i>FCFA</i></div>
 <p class="lb">● PENSÉ POUR LES COMMERÇANTS D’AFRIQUE</p>
 <h1>Gérez vos dettes et votre boutique <mark>simplement.</mark></h1>
 <p class="lsub">Suivez ce qu’on vous doit, gérez vos ventes, publiez vos produits sur le marché et partagez vos vidéos.</p>
 <button type="button" class="la" id="lgoapp">Commencer maintenant ↗</button>
-<a class="la g" href="telecharger.html"><svg class="li w" aria-hidden="true"><use href="#l-down"/></svg>Télécharger l’application</a>
-<div class="chips"><span><svg class="li" aria-hidden="true"><use href="#l-check"/></svg>Gratuit pour commencer</span><span><svg class="li" aria-hidden="true"><use href="#l-wifioff"/></svg>Marche sans internet</span><span><svg class="li" aria-hidden="true"><use href="#l-shield"/></svg>Données protégées</span></div>
+<a class="la g" href="telecharger.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg> Télécharger l’application</a>
+<div class="chips"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.6"/></svg> Gratuit pour commencer</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg> Marche sans internet</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg> Données protégées</span></div>
 <div class="mock rv" aria-hidden="true"><small>Reste à encaisser</small><b>4 000 FCFA</b><div><span>A</span>Awa<em>3 000 FCFA</em></div><div><span>I</span>Ibrahim<em>1 000 FCFA</em></div></div>
 </section>
 <section class="sec" id="lfeat"><h2 class="rv">Tout pour votre commerce</h2><div class="grid">
-<div class="lc rv"><b class="ic"><svg class="li" aria-hidden="true"><use href="#l-book"/></svg></b><h3>Dettes</h3><p>Notez dettes et paiements, relancez par WhatsApp.</p></div>
-<div class="lc rv"><b class="ic"><svg class="li" aria-hidden="true"><use href="#l-bag"/></svg></b><h3>Boutique</h3><p>Stock, ventes, dépenses et bénéfice au même endroit.</p></div>
-<div class="lc rv"><b class="ic"><svg class="li" aria-hidden="true"><use href="#l-globe"/></svg></b><h3>Marché</h3><p>Publiez vos annonces et partagez votre lien.</p></div>
-<div class="lc rv"><b class="ic"><svg class="li" aria-hidden="true"><use href="#l-film"/></svg></b><h3>Réels</h3><p>Montrez vos produits en vidéos courtes.</p></div>
-<div class="lc rv"><b class="ic"><svg class="li" aria-hidden="true"><use href="#l-receipt"/></svg></b><h3>Reçus</h3><p>Envoyez un reçu à vos clients sur WhatsApp.</p></div>
-<div class="lc rv"><b class="ic"><svg class="li" aria-hidden="true"><use href="#l-gift"/></svg></b><h3>Parrainage</h3><p>Gagnez une commission en parrainant.</p></div>
+<div class="lc rv"><b class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.7.2 4.5 2.2 4.5 5"/></svg></b><h3>Dettes</h3><p>Notez dettes et paiements, relancez par WhatsApp.</p></div>
+<div class="lc rv"><b class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4.5h4V20"/></svg></b><h3>Boutique</h3><p>Stock, ventes, dépenses et bénéfice au même endroit.</p></div>
+<div class="lc rv"><b class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></b><h3>Marché</h3><p>Publiez vos annonces et partagez votre lien.</p></div>
+<div class="lc rv"><b class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.5 9.5v5l4.2-2.5z" fill="currentColor"/></svg></b><h3>Réels</h3><p>Montrez vos produits en vidéos courtes.</p></div>
+<div class="lc rv"><b class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></b><h3>Reçus</h3><p>Envoyez un reçu à vos clients sur WhatsApp.</p></div>
+<div class="lc rv"><b class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/></svg></b><h3>Parrainage</h3><p>Gagnez une commission en parrainant.</p></div>
 </div></section>
 <section class="sec" id="lhow"><h2 class="rv">Comment ça marche</h2><div class="steps">
 <div class="rv"><span>1</span><p>Créez votre compte avec votre numéro.</p></div>
 <div class="rv"><span>2</span><p>Ajoutez vos clients et vos produits.</p></div>
 <div class="rv"><span>3</span><p>Suivez, vendez et encaissez.</p></div></div></section>
-<section class="sec" id="lpr"><h2 class="rv">Simple et abordable</h2><p class="rv price" id="lprix"></p></section>
+<section class="sec" id="lpri"><h2 class="rv">Simple et abordable</h2><p class="rv price" id="lprix"></p></section>
 <section class="sec" id="lfaq"><h2 class="rv">Questions fréquentes</h2>
 <details class="rv"><summary>Est-ce gratuit ?</summary><p id="lfaq1"></p></details>
 <details class="rv"><summary>Mes données sont-elles protégées ?</summary><p>Elles sont chiffrées sur votre téléphone et protégées par votre code secret.</p></details>
@@ -458,30 +403,10 @@ details{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;text-
 </section>
 <section class="sec cta rv"><h2>Prêt à vous lancer ?</h2><button type="button" class="la" id="lgo2">Commencer maintenant ↗</button></section>
 <footer><div id="lsoc"></div><p id="ltel"></p><p>© <span id="lan"></span> Komam — Tous droits réservés</p><button type="button" id="lpv">Politique de confidentialité</button></footer>
-<div class="lbar" id="lbar"><button type="button" class="la" id="lgo3">Commencer</button><a class="la g" href="telecharger.html"><svg class="li w" aria-hidden="true"><use href="#l-down"/></svg>Télécharger</a></div>
-<div class="ldrbg" id="ldrbg" hidden></div>
-<aside class="ldr" id="ldr" aria-label="Menu" hidden>
-<div class="ldrh"><b>Menu</b><button type="button" id="ldrx" aria-label="Fermer le menu"><svg class="li" aria-hidden="true"><use href="#l-x"/></svg></button></div>
-<button type="button" class="ldrcta" id="ldrin"><svg class="li w" aria-hidden="true"><use href="#l-login"/></svg>Se connecter / Commencer</button>
-<div class="ldrt">L’application</div>
-<button type="button" data-go="debts"><svg class="li" aria-hidden="true"><use href="#l-book"/></svg><span>Dettes</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<button type="button" data-go="market"><svg class="li" aria-hidden="true"><use href="#l-globe"/></svg><span>Marché</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<button type="button" data-go="reels"><svg class="li" aria-hidden="true"><use href="#l-film"/></svg><span>Réels</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<button type="button" data-go="shop"><svg class="li" aria-hidden="true"><use href="#l-bag"/></svg><span>Boutique</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<button type="button" data-go="ref"><svg class="li" aria-hidden="true"><use href="#l-gift"/></svg><span>Parrainage</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<div class="ldrt">Sur cette page</div>
-<button type="button" data-sc="lfeat"><svg class="li" aria-hidden="true"><use href="#l-grid"/></svg><span>Fonctionnalités</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<button type="button" data-sc="lhow"><svg class="li" aria-hidden="true"><use href="#l-play"/></svg><span>Comment ça marche</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<button type="button" data-sc="lpr"><svg class="li" aria-hidden="true"><use href="#l-tag"/></svg><span>Tarifs</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<button type="button" data-sc="lfaq"><svg class="li" aria-hidden="true"><use href="#l-help"/></svg><span>Questions fréquentes</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<div class="ldrt">Plus</div>
-<a href="telecharger.html"><svg class="li" aria-hidden="true"><use href="#l-down"/></svg><span>Télécharger l’application</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></a>
-<button type="button" id="ldrpv"><svg class="li" aria-hidden="true"><use href="#l-shield"/></svg><span>Politique de confidentialité</span><svg class="li c" aria-hidden="true"><use href="#l-chev"/></svg></button>
-<div class="ldrt">Contact et réseaux</div>
-<div id="ldrsoc"></div>
-</aside>
+<div id="ldr" hidden><div class="dbg"></div><nav class="dp"><div class="dh"><b>Menu</b><button type="button" id="ldx" aria-label="Fermer">✕</button></div><p class="dt">Découvrir</p><button type="button" class="mi" data-s="top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg><span>Accueil</span></button><button type="button" class="mi" data-s="lfeat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4.5h4V20"/></svg><span>Fonctions</span></button><button type="button" class="mi" data-s="lhow"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.6"/></svg><span>Comment ça marche</span></button><button type="button" class="mi" data-s="lpri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8.5h6M9 12h5M9.8 8.5v8"/></svg><span>Tarifs</span></button><button type="button" class="mi" data-s="lfaq"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/></svg><span>Questions fréquentes</span></button><p class="dt">Dans l’application</p><button type="button" class="mi" data-v="debts"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.7.2 4.5 2.2 4.5 5"/></svg><span>Dettes</span></button><button type="button" class="mi" data-v="market"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Marché</span></button><button type="button" class="mi" data-v="reels"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.5 9.5v5l4.2-2.5z" fill="currentColor"/></svg><span>Réels</span></button><button type="button" class="mi" data-v="shop"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4.5h4V20"/></svg><span>Boutique</span></button><button type="button" class="mi" data-v="ref"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/></svg><span>Parrainage</span></button><p class="dt">Plus</p><a class="mi" href="telecharger.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>Télécharger l’application</span></a><button type="button" class="mi" data-a="priv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Politique de confidentialité</span></button><button type="button" class="mi" data-a="wa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/></svg><span>Aide sur WhatsApp</span></button><button type="button" class="la" data-a="go" style="margin-top:14px">Commencer maintenant</button></nav></div>
+<div class="lbar" id="lbar"><button type="button" class="la" id="lgo3">Commencer</button><a class="la g" href="telecharger.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg> Télécharger</a></div>
 </div>
-<script src="supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const sb=supabase.createClient('https://rikmvgnyvhjyqouyhsfp.supabase.co','sb_publishable_8t633Qr9xTOLRPpD2qreNw_T4rrrY2X');
 let data=[], cur=null, mode='debt';
@@ -1036,37 +961,24 @@ const libs={};
 const lib=src=>libs[src]||(libs[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete libs[src];s.remove();rej(new Error(src))};document.head.appendChild(s)}));
 const decodeImg=b=>new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('image'))};i.src=u});
 let nsfw=null;
-// Dans l'APK, les bibliothèques sont embarquées (aucun code téléchargé après l'installation). Sur le site, elles viennent du CDN.
-const APK=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-const LIBS=APK?{heic:'libs/heic2any.min.js',tf:'libs/tf.min.js',nsfw:'libs/nsfwjs.min.js',model:'libs/nsfw-model/model.json'}
-  :{heic:'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js',tf:'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js',nsfw:'https://cdn.jsdelivr.net/npm/nsfwjs@2.4.2/dist/nsfwjs.min.js',model:'https://cdn.jsdelivr.net/gh/infinitered/nsfwjs@master/models/mobilenet_v2/model.json'};
-// Lit n'importe quelle image : JPG, PNG, WebP, GIF, BMP, AVIF, HEIC/HEIF, photos sans extension, très grandes photos.
-async function decodeAny(file){
-  try{return await decodeImg(file)}catch(e){}
-  try{return await decodeImg(new Blob([file],{type:'image/jpeg'}))}catch(e){}
-  try{return await createImageBitmap(file)}catch(e){}
-  try{return await createImageBitmap(file,{resizeWidth:1600,resizeQuality:'medium'})}catch(e){}
-  try{
-    await lib(LIBS.heic);
-    const o=await heic2any({blob:file,toType:'image/jpeg',quality:.8});
-    return await decodeImg(Array.isArray(o)?o[0]:o);
-  }catch(e){}
-  throw new Error('IMG:Cette image ne peut pas être lue. Essayez une autre photo de votre galerie.');
-}
 async function toCanvas(file,M){
-  const img=await decodeAny(file);
+  let img=null;
+  try{img=await decodeImg(file)}catch(e){}
+  if(!img)try{img=await createImageBitmap(file)}catch(e){}
+  if(!img)try{const u=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});img=await new Promise((res,rej)=>{const t=new Image();t.onload=()=>res(t);t.onerror=rej;t.src=u})}catch(e){}
+  if(!img)try{await lib('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js');const o=await heic2any({blob:file,toType:'image/jpeg',quality:.8});img=await decodeImg(Array.isArray(o)?o[0]:o)}catch(e){}
+  if(!img)throw new Error('IMG:Cette image ne peut pas être lue sur ce téléphone. Essayez une autre photo.');
   const w=img.width||600,ht=img.height||600,s=Math.min(1,M/Math.max(w,ht)),c=document.createElement('canvas');
   c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(ht*s));
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
-  if(img.close)try{img.close()}catch(e){}
-  let p;
+  let p=null;
   try{
-    await lib(LIBS.tf);
-    await lib(LIBS.nsfw);
-    nsfw=nsfw||await nsfwjs.load(LIBS.model);
+    await lib('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js');
+    await lib('https://cdn.jsdelivr.net/npm/nsfwjs@2.4.2/dist/nsfwjs.min.js');
+    nsfw=nsfw||await nsfwjs.load('https://cdn.jsdelivr.net/gh/infinitered/nsfwjs@master/models/mobilenet_v2/model.json');
     p=Object.fromEntries((await nsfw.classify(c)).map(r=>[r.className,r.probability]));
-  }catch(e){throw new Error('IMG:Vérification de la photo impossible. Vérifiez votre connexion et réessayez.')}
-  if((p.Porn||0)+(p.Hentai||0)>.6||(p.Sexy||0)>.9)throw new Error('IMG:Photo refusée : la nudité et le contenu sexuel sont interdits sur Komam.');
+  }catch(e){console.warn('Filtre photo indisponible',e);p=null}
+  if(p&&((p.Porn||0)+(p.Hentai||0)>.6||(p.Sexy||0)>.9))throw new Error('IMG:Photo refusée : la nudité et le contenu sexuel sont interdits sur Komam.');
   return c;
 }
 function openListing(){
@@ -1082,7 +994,7 @@ function openListing(){
     '<label for="mkpay">Pays</label><select id="mkpay">'+mkOpts(MK_PAYS,'')+'</select>'+
     '<label for="mkv">Ville</label><input id="mkv" maxlength="60" autocomplete="off">'+
     '<label for="mkw">Numéro WhatsApp</label><input id="mkw" inputmode="numeric" value="'+esc(normPhone(prefs.acct))+'">'+
-    '<label for="mkph">Photo (facultatif)</label><input id="mkph" type="file" accept="image/*,.heic,.heif,.avif,.webp,.bmp,.gif,.jfif,.tif,.tiff">'+
+    '<label for="mkph">Photo (facultatif)</label><input id="mkph" type="file" accept="image/*,.heic,.heif">'+
     '<div class="err" id="mkerr"></div><div class="row"><button class="btn gh" id="mkcancel" type="button">Annuler</button><button class="btn" id="mkgo" type="button">Publier</button></div>');
   $('mkcancel').onclick=close2;
   $('mkgo').onclick=async()=>{
@@ -1620,7 +1532,7 @@ function renderShop(m){
   }else if(shopTab==='sales'){
     const vs=shop.ventes;
     h+='<div class="sub" style="margin:0 2px 6px">Ce mois-ci : <b>'+fmt(sum(vs,v=>Number(v.total)))+'</b> · '+vs.length+' vente'+(vs.length>1?'s':'')+'</div>';
-    h+=vs.length?vs.map(v=>{const pay=v.paye==null?Number(v.total):Number(v.paye),reste=Number(v.total)-pay;const t=new Date(v.created_at);return '<div class="op"><div><b class="p">+ '+fmt(Number(v.total))+'</b>'+(reste>0?'<span class="badge">Crédit '+fmt(reste)+'</span>':'')+'<div class="sub">'+v.quantite+' × '+esc(v.nom)+' · '+fmt(v.prix_unitaire)+(v.client_nom?' · '+esc(v.client_nom):'')+'</div><div class="sub">'+dateFr(t)+' '+t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</div></div><div style="display:flex;gap:6px"><button class="ib" style="background:var(--o100);color:var(--o700)" data-rc="'+esc(v.id)+'" aria-label="Envoyer le reçu PDF sur WhatsApp">'+ic('share')+'</button></div></div>'}).join(''):'<div class="empty"><b>Aucune vente ce mois-ci</b>Touchez « Vendre » pour enregistrer la première.</div>';
+    h+=vs.length?vs.map(v=>{const pay=v.paye==null?Number(v.total):Number(v.paye),reste=Number(v.total)-pay;const t=new Date(v.created_at);return '<div class="op"><div><b class="p">+ '+fmt(Number(v.total))+'</b>'+(reste>0?'<span class="badge">Crédit '+fmt(reste)+'</span>':'')+'<div class="sub">'+v.quantite+' × '+esc(v.nom)+' · '+fmt(v.prix_unitaire)+(v.client_nom?' · '+esc(v.client_nom):'')+'</div><div class="sub">'+dateFr(t)+' '+t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</div></div><button class="ib" style="background:var(--o100);color:var(--o700)" data-rc="'+esc(v.id)+'" aria-label="Envoyer le reçu en PDF">'+ic('share')+'</button></div>'}).join(''):'<div class="empty"><b>Aucune vente ce mois-ci</b>Touchez « Vendre » pour enregistrer la première.</div>';
   }else{
     const ds=shop.depenses;
     h+='<div class="sub" style="margin:0 2px 6px">Ce mois-ci : <b>'+fmt(sum(ds,d=>d.montant))+'</b></div>';
@@ -1649,68 +1561,44 @@ function receiptText(r){
   const dt=new Date(r.d);
   return '🧾 Reçu '+(r.ref?'N° '+r.ref+' ':'')+'· '+(prefs.shop||'Ma boutique')+'\n'+dateFr(dt)+' '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'\n'+r.q+' × '+r.nom+' à '+fmt(r.px)+'\nTotal : '+fmt(r.tot)+'\nPayé : '+fmt(r.pay)+(r.reste>0?'\nReste à payer : '+fmt(r.reste):'')+'\nMerci pour votre confiance !'+(r.ref?'\nRéférence '+r.ref+' · enregistré dans KOMAM, non modifiable':'');
 }
-// ===== Reçu PDF : généré sur le téléphone, partagé directement (WhatsApp) =====
+async function sendReceipt(r){
+  try{await sharePdf(r)}
+  catch(e){
+    if(e&&(e.name==='AbortError'||/cancel/i.test(String(e.message||e))))return;
+    const c=r.client&&data.find(x=>x.name.toLowerCase()===r.client.toLowerCase());
+    window.open('https://wa.me/'+((c&&c.tel)||'')+'?text='+encodeURIComponent(receiptText(r)),'_blank');
+  }
+}
+// ===== Reçu en PDF (généré sur le téléphone, sans service externe) =====
 const L1=t=>[...String(t)].map(c=>{const k=c.codePointAt(0);if(k===0x202f||k===160)return' ';if(k<256)return c;const m={0x2019:0x92,0x2018:0x91,0x201c:0x93,0x201d:0x94,0x2013:0x96,0x2014:0x97,0x2026:0x85,0x20ac:0x80}[k];return m?String.fromCharCode(m):'?'}).join('');
-const HW={' ':278,'.':278,',':278,'-':333,'/':278,':':278,'F':611,'C':722,'A':667,'×':584,'N':722,'°':400};
-const tw=(t,sz,bold)=>[...L1(t)].reduce((n,c)=>n+(/\d/.test(c)?556:(HW[c]||(bold?611:556))),0)*sz/1000;
 function receiptPdf(r){
-  const dt=new Date(r.d),hm=dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  const esc2=t=>L1(t).replace(/[\\()]/g,'\\$&');
-  const T=(x,y,f,sz,t,col)=>(col?col+' rg ':'')+'BT /F'+f+' '+sz+' Tf '+x.toFixed(1)+' '+y+' Td ('+esc2(t)+') Tj ET\n';
-  const R=(x,y,f,sz,t,col)=>T(x-tw(t,sz,f===2),y,f,sz,t,col);
+  const dt=new Date(r.d),T=(x,y,f,sz,t)=>'BT /F'+f+' '+sz+' Tf '+x+' '+y+' Td ('+L1(t).replace(/[\\()]/g,'\\$&')+') Tj ET\n';
   const cut=(t,n)=>String(t).length>n?String(t).slice(0,n-1)+'…':String(t);
-  const OR='0.918 0.357 0.047',DK='0.17 0.09 0.03',GR='0.45 0.37 0.31',OK='0.06 0.48 0.30',RD='0.77 0.17 0.11',W='1 1 1';
-  const paid=r.reste<=0;
-  let c='';
-  c+=OR+' rg 0 505 420 90 re f\n';
-  c+=T(30,555,2,21,cut(prefs.shop||'Ma boutique',26),W)+T(30,532,1,11,'REÇU DE VENTE'+(r.ref?'  ·  N° '+r.ref:''),W);
-  c+=T(30,478,1,11,'Date',GR)+T(30,462,2,12,dateFr(dt)+' à '+hm,DK);
-  if(r.client)c+=T(230,478,1,11,'Client',GR)+T(230,462,2,12,cut(r.client,22),DK);
-  c+='0.96 0.92 0.88 rg 30 410 360 26 re f\n';
-  c+=T(38,419,2,10,'DÉSIGNATION',GR)+R(212,419,2,10,'QTÉ',GR)+R(296,419,2,10,'PRIX (FCFA)',GR)+R(382,419,2,10,'TOTAL (FCFA)',GR);
-  const nb=v=>fmt(v).replace(' FCFA','');
-  c+=T(38,386,1,12,cut(r.nom,18),DK)+R(212,386,1,12,String(r.q),DK)+R(296,386,1,12,nb(r.px),DK)+R(382,386,2,12,nb(r.tot),DK);
-  c+='0.9 0.84 0.78 RG 0.6 w 30 372 m 390 372 l S\n';
-  c+=R(390,340,2,17,'Total : '+fmt(r.tot),DK);
-  c+=R(390,316,1,12,'Payé : '+fmt(r.pay),OK);
-  if(!paid)c+=R(390,296,2,13,'Reste à payer : '+fmt(r.reste),RD);
-  const st=paid?'PAYÉ':'CRÉDIT';
-  c+=(paid?'0.85 0.95 0.90':'0.99 0.89 0.86')+' rg 30 306 86 30 re f\n'+T(30+(86-tw(st,13,true))/2,316,2,13,st,paid?OK:RD);
-  c+=T(30,230,2,13,'Merci pour votre confiance !',DK);
-  c+=T(30,60,1,8,(r.ref?'Référence '+r.ref+' · ':'')+'Reçu enregistré dans KOMAM, non modifiable · komam.site',GR);
+  let c=T(40,540,2,20,cut(prefs.shop||'Ma boutique',28))+T(40,514,1,12,'Reçu'+(r.ref?' N° '+r.ref:''))+T(40,498,1,11,dateFr(dt)+' '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))
+    +(r.client?T(40,482,1,11,'Client : '+cut(r.client,32)):'')+'0.6 w 40 470 m 380 470 l S\n'
+    +T(40,445,1,13,r.q+' × '+cut(r.nom,30))+T(40,425,1,12,'Prix unitaire : '+fmt(r.px))
+    +T(40,395,2,16,'Total : '+fmt(r.tot))+T(40,372,1,13,'Payé : '+fmt(r.pay))+(r.reste>0?T(40,352,2,13,'Reste à payer : '+fmt(r.reste)):'')
+    +T(40,300,1,12,'Merci pour votre confiance !')+(r.ref?T(40,60,1,8,'Référence '+r.ref+' · enregistré dans KOMAM, non modifiable'):'');
   const o=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 420 595] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>','<< /Length '+c.length+' >>\nstream\n'+c+'endstream'];
   let s='%PDF-1.4\n',off=[];o.forEach((b,i)=>{off.push(s.length);s+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});
   const x=s.length;s+='xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n'+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(o.length+1)+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';
   return Uint8Array.from(s,ch=>ch.charCodeAt(0)&255);
 }
-const u8b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
-const isCancel=e=>/cancel|dismiss|abort/i.test(String(e&&(e.name+' '+e.message)));
-// Partage le reçu PDF avec la fenêtre de partage du téléphone (choisir WhatsApp puis le contact). Renvoie true si c'est fait.
 async function sharePdf(r){
-  const bytes=receiptPdf(r),name='recu-'+(r.ref||'komam')+'.pdf',title='Reçu '+(r.ref||''),text=receiptText(r);
-  const P=window.Capacitor&&Capacitor.Plugins;
-  if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&P&&P.Filesystem&&P.Share){
-    try{
-      const w=await P.Filesystem.writeFile({path:name,data:u8b64(bytes),directory:'CACHE'});
-      await P.Share.share({title,text,files:[w.uri],dialogTitle:'Envoyer le reçu'});return true;
-    }catch(e){if(isCancel(e))return true}
+  const bytes=receiptPdf(r),name='recu-'+(r.ref||'komam')+'.pdf',text=receiptText(r),C=window.Capacitor;
+  if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem&&C.Plugins.Share){
+    let b='';for(let i=0;i<bytes.length;i+=8192)b+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+    const w=await C.Plugins.Filesystem.writeFile({path:name,data:btoa(b),directory:'CACHE'});
+    await C.Plugins.Share.share({title:'Reçu '+(r.ref||''),text,files:[w.uri],dialogTitle:'Envoyer le reçu'});
+    return;
   }
   const file=new File([bytes],name,{type:'application/pdf'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title,text});return true}}
-  catch(e){if(isCancel(e))return true}
-  return false;
-}
-async function sendReceipt(r){
-  if(await sharePdf(r))return;
-  // Appareil sans partage de fichier (ordinateur) : on télécharge le PDF et on ouvre WhatsApp avec le message.
-  const f=new Blob([receiptPdf(r)],{type:'application/pdf'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(f);a.download='recu-'+(r.ref||'komam')+'.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
-  const c=r.client&&data.find(x=>x.name.toLowerCase()===r.client.toLowerCase());
-  window.open('https://wa.me/'+((c&&c.tel)||'')+'?text='+encodeURIComponent(receiptText(r)),'_blank');
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text,title:'Reçu '+(r.ref||'')});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
 }
 function showReceipt(r){
-  sheet2('<h2>Vente enregistrée</h2>'+(r.ref?'<div class="sub" style="margin:-4px 0 10px">Reçu N° '+esc(r.ref)+' · non modifiable</div>':'')+'<div class="tile" style="box-shadow:none;background:var(--bg)"><div class="k">'+r.q+' × '+esc(r.nom)+'</div><div class="v">'+fmt(r.tot)+'</div>'+(r.reste>0?'<div class="sub">Payé '+fmt(r.pay)+' · reste <b>'+fmt(r.reste)+'</b> ajouté aux dettes de '+esc(r.client)+'</div>':'<div class="sub">Payé en totalité</div>')+'</div><div class="row" style="flex-direction:column"><button class="btn wa" id="rcw">'+ic('share')+'Partager le reçu PDF (WhatsApp)</button><button class="btn gh" id="c2">Terminer</button></div>');closeBtn();
+  sheet2('<h2>Vente enregistrée</h2>'+(r.ref?'<div class="sub" style="margin:-4px 0 10px">Reçu N° '+esc(r.ref)+' · non modifiable</div>':'')+'<div class="tile" style="box-shadow:none;background:var(--bg)"><div class="k">'+r.q+' × '+esc(r.nom)+'</div><div class="v">'+fmt(r.tot)+'</div>'+(r.reste>0?'<div class="sub">Payé '+fmt(r.pay)+' · reste <b>'+fmt(r.reste)+'</b> ajouté aux dettes de '+esc(r.client)+'</div>':'<div class="sub">Payé en totalité</div>')+'</div><div class="row" style="flex-direction:column"><button class="btn wa" id="rcw">'+ic('chat')+'Envoyer le reçu (PDF)</button><button class="btn gh" id="c2">Terminer</button></div>');closeBtn();
   $('rcw').onclick=()=>sendReceipt(r);
 }
 function openSale(){
@@ -1784,7 +1672,7 @@ function openProductForm(id){
     '<label for="ps">'+(x?'Ajouter au stock (facultatif)':'Quantité en stock')+'</label><input id="ps" type="number" inputmode="numeric" min="0" '+(x?'placeholder="Ex. 20"':'value="0"')+'>'+
     '<label for="pt">Alerte quand il en reste (quantité)</label><input id="pt" type="number" inputmode="numeric" min="0" value="5">'+
     '<div class="err" id="perr"></div><div class="row"><button class="btn gh" id="c2">Annuler</button><button class="btn" id="pok">Enregistrer</button></div>'+(x?'<div class="row" style="margin-top:0"><button class="btn x" id="pdel">Supprimer ce produit</button></div>':''));closeBtn();
-  const file=document.createElement('input');file.type='file';file.accept='image/*,.heic,.heif,.avif,.webp,.bmp,.gif,.jfif,.tif,.tiff';
+  const file=document.createElement('input');file.type='file';file.accept='image/*';
   const showImg=()=>{$('ppv').innerHTML=pimg({image});$('ppr').hidden=!image;$('ppb').lastChild.textContent=image?' Changer':' Photo'};
   const marge=()=>{const a=parseInt($('pa').value,10)||0,p=parseInt($('pp').value,10)||0;$('pmarge').textContent=p>0?'Marge : '+fmt(p-a)+' par unité':''};
   if(x){$('pn').value=x.nom;$('pa').value=x.prix_achat||0;$('pp').value=x.prix;$('pt').value=x.seuil}
@@ -2143,7 +2031,7 @@ async function activateUser(u,pin,online){
     await encryptVault(pin,{data,queue,premium,prof,shop,refd});
     localStorage.removeItem(K('cache'));localStorage.removeItem(K('queue'));localStorage.removeItem(K('prem'));
   }
-  tryOk();$('lock').hidden=true;await ksave();render();landApply();await refresh();
+  tryOk();$('lock').hidden=true;await ksave();render();await refresh();
 }
 $('lgo').onclick=async()=>{
   const id=normId($('li').value),pin=$('lp').value;
@@ -2245,45 +2133,29 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 
 document.body.appendChild($('priv'));
 // ===== Page visiteur (navigateur seulement, jamais dans l'APK) =====
-var wantView=null;
-function landApply(){const v=wantView;wantView=null;if(!v)return;if(v==='reels')openReels();else setView(v)}
 (()=>{
   const q=new URLSearchParams(location.search);
   if(window.Capacitor?.isNativePlatform?.()||matchMedia('(display-mode: standalone)').matches||['v','b','reel','ref'].some(k=>q.has(k))||sessionStorage.getItem('land'))return;
   const el=document.getElementById('land');if(!el)return;
   el.hidden=false;
-  const bl=(i,t)=>'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+i+'"/></svg>'+t;
-  const soc=SOCIAL.filter(x=>/^https:\/\//.test(x[2]));
-  const bi={yt:'b-yt',tt:'b-tt',fb:'b-fb'};
-  $('lsoc').innerHTML='<div class="lso"><h4>Suivez Komam</h4>'+soc.map(x=>'<a href="'+esc(x[2])+'" target="_blank" rel="noopener noreferrer" aria-label="Komam sur '+esc(x[0])+'">'+bl(bi[x[1]],esc(x[0]))+'</a>').join('')+'</div>';
-  $('ldrsoc').innerHTML='<a href="https://wa.me/'+WA_NUM+'" target="_blank" rel="noopener noreferrer">'+bl('b-wa','Aide sur WhatsApp')+'</a>'+soc.map(x=>'<a href="'+esc(x[2])+'" target="_blank" rel="noopener noreferrer">'+bl(bi[x[1]],esc(x[0]))+'</a>').join('');
-  $('ltel').innerHTML='<a class="lwa" href="https://wa.me/'+WA_NUM+'" target="_blank" rel="noopener noreferrer">'+bl('b-wa','Aide sur WhatsApp : '+HELP_PHONE)+'</a>';
+  const YT='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="9" width="44" height="30" rx="9" fill="#FF0000"/><path d="M20 17v14l12-7z" fill="#fff"/></svg>';
+  const TK='<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#000"/><g fill="none" stroke-width="4.2" stroke-linecap="round"><path id="tk" d="M28 11v17a6.5 6.5 0 1 1-6.5-6.5M28 11c.6 4.4 3.6 7.4 8.5 7.9" stroke="#25F4EE" transform="translate(-1.6 -1.2)"/><path d="M28 11v17a6.5 6.5 0 1 1-6.5-6.5M28 11c.6 4.4 3.6 7.4 8.5 7.9" stroke="#FE2C55" transform="translate(1.6 1.2)"/><path d="M28 11v17a6.5 6.5 0 1 1-6.5-6.5M28 11c.6 4.4 3.6 7.4 8.5 7.9" stroke="#fff"/></g></svg>';
+  $('lsoc').innerHTML='<div class="h3" style="color:#fff;margin-bottom:6px">Suivez-nous</div>'+SOCIAL.filter(x=>/^https:\/\//.test(x[2])).map(x=>{const n=x[0].toLowerCase();return '<a class="sb" href="'+esc(x[2])+'" target="_blank" rel="noopener">'+(n.includes('tube')?YT:n.includes('tok')?TK:ic(x[1]))+x[0]+'</a>'}).join('');
+  const dr=$('ldr'),sc=t=>{dr.hidden=true;if(t==='top')el.scrollTo({top:0,behavior:'smooth'});else $(t).scrollIntoView({behavior:'smooth'})};
+  $('lmenu').onclick=()=>{dr.hidden=false};$('ldx').onclick=()=>{dr.hidden=true};dr.querySelector('.dbg').onclick=()=>{dr.hidden=true};
+  dr.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sc(b.dataset.s));
+  dr.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{dr.hidden=true;sessionStorage.setItem('land','1');el.hidden=true;try{if(me&&vaultKey){if(b.dataset.v==='reels')openReels();else setView(b.dataset.v)}}catch(e){}});
+  dr.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='priv'){$('priv').style.zIndex=40;$('priv').hidden=false;$('priv').scrollTop=0}else if(a==='wa')window.open('https://wa.me/'+WA_NUM,'_blank');else{dr.hidden=true;sessionStorage.setItem('land','1');el.hidden=true}});
+  $('ltel').innerHTML='Aide : <a href="https://wa.me/'+WA_NUM+'" target="_blank" rel="noopener">WhatsApp '+HELP_PHONE+'</a>';
   $('lan').textContent=new Date().getFullYear();
   const go=()=>{sessionStorage.setItem('land','1');el.hidden=true};
   ['lgoapp','lgo2','lgo3'].forEach(i=>$(i).onclick=go);
-  const pl=(i,t)=>'<div class="pl"><svg class="li" aria-hidden="true"><use href="#'+i+'"/></svg><span>'+t+'</span></div>';
-  $('lprix').innerHTML=pl('l-check','Gratuit jusqu’à <b>'+FREE+' clients</b>')+pl('l-bag','Boutique : <b>'+TRIAL_DAYS+' jours d’essai</b>')+pl('l-star','Premium : <b>'+fmt(PRICE)+'</b> pour 12 mois');
+  $('lprix').innerHTML='✅ Gratuit jusqu’à <b>'+FREE+' clients</b><br>🏪 Boutique : <b>'+TRIAL_DAYS+' jours d’essai</b><br>⭐ Premium : <b>'+fmt(PRICE)+'</b> pour 12 mois';
   $('lfaq1').textContent='Oui pour commencer : jusqu’à '+FREE+' clients gratuits, puis un essai de '+TRIAL_DAYS+' jours pour la boutique. Premium coûte '+fmt(PRICE)+' pour 12 mois.';
   const bar=$('lbar');el.addEventListener('scroll',()=>bar.classList.toggle('on',el.scrollTop>380),{passive:true});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:el,threshold:.15});
   el.querySelectorAll('.rv').forEach(x=>io.observe(x));
   $('lpv').onclick=()=>{$('priv').style.zIndex=30;$('priv').hidden=false;$('priv').scrollTop=0};
-  // --- Menu (bouton à droite) ---
-  const dr=$('ldr'),bg=$('ldrbg'),mb=$('lmenu');
-  const openDr=()=>{dr.hidden=false;bg.hidden=false;mb.setAttribute('aria-expanded','true')};
-  const closeDr=()=>{dr.hidden=true;bg.hidden=true;mb.setAttribute('aria-expanded','false')};
-  mb.onclick=()=>dr.hidden?openDr():closeDr();
-  $('ldrx').onclick=closeDr;bg.onclick=closeDr;
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&!dr.hidden)closeDr()});
-  $('ldrin').onclick=()=>{closeDr();go()};
-  $('ldrpv').onclick=()=>{closeDr();$('priv').style.zIndex=50;$('priv').hidden=false;$('priv').scrollTop=0};
-  dr.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{closeDr();$(b.dataset.sc).scrollIntoView({behavior:'smooth',block:'start'})});
-  const names={debts:'Dettes',market:'Marché',reels:'Réels',shop:'Boutique',ref:'Parrainage'};
-  dr.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
-    const k=b.dataset.go;closeDr();go();wantView=k;
-    if(me&&vaultKey&&$('lock').hidden)landApply();
-    else if(!$('lock').hidden)$('lsub').textContent='Connectez-vous pour ouvrir '+names[k];
-  });
 })();
 </script>
 </body>
