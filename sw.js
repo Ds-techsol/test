@@ -1,6 +1,6 @@
-const V='komam-v16',CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
-const SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','logo.png'];
-self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(SHELL);try{await c.put(CDN,await fetch(CDN,{mode:'no-cors'}))}catch(x){}self.skipWaiting()})())});
+const V='komam-v30';
+const SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','logo.png','supabase.min.js'];
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(SHELL);self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==V)await caches.delete(k);await clients.claim()})())});
 // Pages (index.html) : réseau d'abord (4 s max) pour que les mises à jour arrivent dès la 1re ouverture, cache en secours hors ligne.
 // Autres fichiers : cache d'abord, rafraîchi en arrière-plan.
